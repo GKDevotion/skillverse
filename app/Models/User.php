@@ -44,4 +44,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(\Modules\Challenges\Models\ChallengeCompletion::class);
     }
+
+    public function instructorProfile()
+    {
+        return $this->hasOne(\Modules\Instructors\Models\InstructorProfile::class);
+    }
 }

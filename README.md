@@ -1,58 +1,30 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SkillVerse – Batch 07 (Packages 19–21)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This overlay adds instructor applications, certificates, and referral tracking to the existing SkillVerse Laravel project.
 
-## About Laravel
+## Packages
+- **19 – Instructor & Creator Portal:** instructor profile applications, admin review, approval status.
+- **20 – Certificates & Learning Completion:** certificate records, learner certificate page, public verification, printable certificate.
+- **21 – Referral Rewards:** personal referral code, referral registration service, qualification hook for platform points.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Installation order
+1. Back up the database and project.
+2. Copy each package's `New_Files` into the project root.
+3. Add all three route includes to `routes/web.php` (snippets are in each package).
+4. Run migrations in order:
+   - `php artisan migrate --path=Modules/Instructors/Database/Migrations`
+   - `php artisan migrate --path=Modules/Certificates/Database/Migrations`
+   - `php artisan migrate --path=Modules/Referrals/Database/Migrations`
+5. Complete the integration steps in each package's `Updated_Files/Integration_Snippets.md`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Use your WAMP browser URL, for example `http://localhost/laravel/skillverse/public`. No Node.js, NPM, Vite, or `php artisan serve` is required.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Important integration notes
+- Admin instructor review routes need the same admin role/permission middleware as your existing admin modules before production.
+- Course CRUD is not included because the installed Package 05 course schema must be checked before modifying ownership fields.
+- Certificates are issued only from a trusted server-side completion workflow. The package does not trust a learner-submitted completion claim.
+- Referral qualification must be called only after verified email confirmation and first verified course completion. Connect the existing Package 09 PointsService using its actual installed signature.
+- This batch does not change `.env`, `bootstrap/app.php`, `app/Models/User.php`, or existing migrations.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Environment
+Laravel 13+, PHP 8.3+, MySQL 8+, Bootstrap 5 Blade application.
