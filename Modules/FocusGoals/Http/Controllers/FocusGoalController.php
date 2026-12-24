@@ -5,12 +5,15 @@ namespace Modules\FocusGoals\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Modules\FocusGoals\Models\FocusGoal;
+use Illuminate\Support\Facades\DB;
 
 class FocusGoalController extends Controller
 {
     public function index(Request $request)
     {
-        $goals = FocusGoal::where('user_id', $request->user()->id)->latest()->paginate(12);
+        $goals = FocusGoal::where('user_id', $request->user()->id)
+            ->withSum('focusSessions as completed_minutes', 'completed_minutes')
+            ->latest()->paginate(12);
         return view('focusgoals::index', compact('goals'));
     }
 

@@ -10,7 +10,7 @@ class StudyFocusSession extends Model
     protected $table = 'study_focus_sessions';
 
     protected $fillable = [
-        'user_id', 'label', 'planned_minutes', 'completed_minutes',
+        'user_id', 'focus_goal_id', 'label', 'planned_minutes', 'completed_minutes',
         'status', 'started_at', 'ended_at',
     ];
 
@@ -22,5 +22,10 @@ class StudyFocusSession extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(\App\Models\User::class);
+    }
+
+    public function focusGoal(): BelongsTo
+    {
+        return $this->belongsTo(\Modules\FocusGoals\Models\FocusGoal::class, 'focus_goal_id');
     }
 }
