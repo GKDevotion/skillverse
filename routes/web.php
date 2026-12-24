@@ -80,3 +80,6 @@ require base_path('Modules/PrivacyExports/Routes/web.php');
 require base_path('Modules/ConsentExports/Routes/web.php');
 require base_path('Modules/ContentFeedback/Routes/web.php');
 require base_path('Modules/ContentFeedbackAdmin/Routes/admin.php');
+require base_path('Modules/ContentViews/Routes/web.php');
+require base_path('Modules/ReadingHistory/Routes/web.php');
+require base_path('Modules/ContentInsights/Routes/admin.php');
