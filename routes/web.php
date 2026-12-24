@@ -24,3 +24,6 @@ require base_path('Modules/Notifications/Routes/web.php');
 require base_path('Modules/Advertising/Routes/web.php');
 require base_path('Modules/Analytics/Routes/web.php');
 require base_path('Modules/Admin/Routes/web.php');
+require base_path('Modules/Recommendations/Routes/web.php');
+require base_path('Modules/Search/Routes/web.php');
+require base_path('Modules/Profiles/Routes/web.php');
