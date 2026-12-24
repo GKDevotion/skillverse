@@ -11,3 +11,4 @@ Route::get('/', [HomeController::class, 'index'])
     ->name('public.home');
 
 require base_path('Modules/Identity/Routes/web.php');
+require base_path('Modules/Catalog/Routes/web.php');
