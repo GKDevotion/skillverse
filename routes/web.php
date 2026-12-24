@@ -52,3 +52,6 @@ require base_path('Modules/CourseModeration/Routes/admin.php');
 require base_path('Modules/CurriculumBuilder/Routes/web.php');
 require base_path('Modules/CourseModeration/Routes/admin.php');
 require base_path('Modules/CurriculumExport/Routes/admin.php');
+require base_path('Modules/InstructorAvailability/Routes/web.php');
+require base_path('Modules/InstructorBookings/Routes/web.php');
+require base_path('Modules/SessionFeedback/Routes/web.php');
