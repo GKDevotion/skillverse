@@ -40,3 +40,6 @@ require base_path('Modules/Support/Routes/web.php');
 require base_path('Modules/Reviews/Routes/web.php');
 require base_path('Modules/Announcements/Routes/web.php');
 require base_path('Modules/Goals/Routes/web.php');
+require base_path('Modules/StudyNotes/Routes/web.php');
+require base_path('Modules/CourseQuestions/Routes/web.php');
+require base_path('Modules/ResourceCollections/Routes/web.php');
