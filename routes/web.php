@@ -83,3 +83,6 @@ require base_path('Modules/ContentFeedbackAdmin/Routes/admin.php');
 require base_path('Modules/ContentViews/Routes/web.php');
 require base_path('Modules/ReadingHistory/Routes/web.php');
 require base_path('Modules/ContentInsights/Routes/admin.php');
+require base_path('Modules/LearningStreaks/Routes/web.php');
+require base_path('Modules/LearningStreaks/Routes/weekly.php');
+require base_path('Modules/LearningStreaks/Routes/admin.php');
