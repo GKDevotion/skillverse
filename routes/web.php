@@ -78,3 +78,5 @@ require base_path('Modules/ConsentAudit/Routes/admin.php');
 require base_path('Modules/ConsentWithdrawal/Routes/web.php');
 require base_path('Modules/PrivacyExports/Routes/web.php');
 require base_path('Modules/ConsentExports/Routes/web.php');
+require base_path('Modules/ContentFeedback/Routes/web.php');
+require base_path('Modules/ContentFeedbackAdmin/Routes/admin.php');
