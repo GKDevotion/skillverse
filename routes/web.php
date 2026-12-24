@@ -21,3 +21,6 @@ require base_path('Modules/Gamification/Routes/web.php');
 require base_path('Modules/Events/Routes/web.php');
 require base_path('Modules/Community/Routes/web.php');
 require base_path('Modules/Notifications/Routes/web.php');
+require base_path('Modules/Advertising/Routes/web.php');
+require base_path('Modules/Analytics/Routes/web.php');
+require base_path('Modules/Admin/Routes/web.php');

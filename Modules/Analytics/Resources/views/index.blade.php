@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4"><div><h1 class="h3">Platform analytics</h1><p class="text-muted mb-0">{{ $report['from'] }} to {{ $report['to'] }}</p></div><form method="GET"><select class="form-select" name="days" onchange="this.form.submit()"><option value="7" @selected($days===7)>7 days</option><option value="30" @selected($days===30)>30 days</option><option value="90" @selected($days===90)>90 days</option></select></form></div>
+    <div class="row g-3 mb-4"><div class="col-md-4"><div class="card card-body"><span class="text-muted">Tracked events</span><strong class="display-6">{{ number_format($report['event_count']) }}</strong></div></div><div class="col-md-8"><div class="card card-body"><span class="text-muted">Reporting window</span><strong class="h4">{{ $days }} days</strong><span class="small text-muted">Sessions are estimated from privacy-preserving session hashes, not a cross-device user count.</span></div></div></div>
+    <h2 class="h5">Top pages</h2><div class="table-responsive"><table class="table"><thead><tr><th>Page</th><th class="text-end">Views</th></tr></thead><tbody>@forelse($report['top_pages'] as $page)<tr><td>{{ $page->page_path }}</td><td class="text-end">{{ number_format($page->views) }}</td></tr>@empty<tr><td colspan="2" class="text-muted">No page-view events recorded.</td></tr>@endforelse</tbody></table></div>
+    <h2 class="h5 mt-4">Daily activity</h2><div class="table-responsive"><table class="table"><thead><tr><th>Date</th><th>Events</th><th>Sessions</th></tr></thead><tbody>@forelse($report['daily'] as $day)<tr><td>{{ $day->event_date }}</td><td>{{ number_format($day->events) }}</td><td>{{ number_format($day->sessions) }}</td></tr>@empty<tr><td colspan="3" class="text-muted">No analytics data recorded yet.</td></tr>@endforelse</tbody></table></div>
+</div>
+@endsection
