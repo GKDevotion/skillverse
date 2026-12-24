@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function authoredContent()
+    {
+        return $this->hasMany(\Modules\Content\Models\ContentItem::class, 'author_id');
+    }
 }

@@ -12,3 +12,6 @@ Route::get('/', [HomeController::class, 'index'])
 
 require base_path('Modules/Identity/Routes/web.php');
 require base_path('Modules/Catalog/Routes/web.php');
+require base_path('Modules/Content/Routes/web.php');
+require base_path('Modules/Media/Routes/web.php');
+require base_path('Modules/Learning/Routes/web.php');
