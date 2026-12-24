@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        if (!Schema::hasTable('focus_goals')) {
+            Schema::create('focus_goals', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+                $table->string('title', 120);
+                $table->unsignedSmallInteger('target_minutes');
+                $table->date('target_date')->nullable()->index();
+                $table->string('status', 20)->default('active')->index();
+                $table->timestamps();
+                $table->index(['user_id', 'status'], 'fg_user_status_idx');
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('focus_goals');
+    }
+};
