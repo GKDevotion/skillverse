@@ -1,0 +1,41 @@
+SKILLVERSE BATCH 15 — PACKAGES 43–45
+====================================
+
+This is a single-folder Laravel overlay. Copy the contents of this folder into:
+S:\wamp\www\laravel\skillverse
+Merge folders when Windows asks. Do not replace .env, bootstrap/app.php, routes/web.php, or app/Models/User.php.
+
+PACKAGES
+43 — Curriculum Editor: update/delete/reorder draft sections and lessons.
+44 — Curriculum Review Audit Trail: stores each moderation decision and reviewer feedback.
+45 — Approved Curriculum Export: downloads approved drafts as JSON; it does NOT publish them into the Package 05 course catalogue.
+
+1. BACK UP YOUR PROJECT AND DATABASE FIRST.
+2. Confirm Batch 14 Packages 40 and 42 are installed and their curriculum tables exist.
+3. Add these route includes to routes/web.php (do not replace the file):
+   require base_path('Modules/CurriculumBuilder/Routes/web.php');
+   require base_path('Modules/CourseModeration/Routes/admin.php');
+   require base_path('Modules/CurriculumExport/Routes/admin.php');
+   If the first two are already included from Batch 14, do not add them again; only add the export route if missing.
+4. If module providers are not auto-discovered, register:
+   Modules\CurriculumExport\Providers\CurriculumExportServiceProvider::class
+   Batch 14 providers for CurriculumBuilder and CourseModeration should already be registered.
+5. From the project root, run:
+   php artisan optimize:clear
+   php artisan migrate --path=Modules/CourseModeration/Database/Migrations
+6. Open in WAMP browser:
+   http://localhost/laravel/skillverse/public/instructor/curriculum
+   http://localhost/laravel/skillverse/public/admin/curriculum-review
+   http://localhost/laravel/skillverse/public/admin/curriculum-export
+
+SECURITY / NOTES
+- Instructor ownership is checked and only drafts may be edited.
+- Section deletion also deletes its lessons. Confirm before deleting.
+- Moving an item swaps adjacent sort positions; it does not change lesson content.
+- Review and export routes currently use auth middleware only. Add your existing Super Admin/Admin role or permission middleware before production. Do not assume every authenticated user is an administrator.
+- Export only includes approved drafts and exports JSON. It is a handoff file, not a catalogue importer or public course publication.
+- This package intentionally does not alter the existing courses/lessons schema.
+- The new migration creates curriculum_review_logs only if it does not already exist. It does not recreate curriculum_drafts or other Batch 14 tables.
+- No .env, existing user model, global bootstrap, or main routes file is overwritten.
+- No Node.js, NPM, Vite, or php artisan serve required. Use Apache/WAMP.
+- Do not run migrate:fresh.
