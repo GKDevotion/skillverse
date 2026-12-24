@@ -61,3 +61,6 @@ require base_path('Modules/InstructorSessionOperations/Routes/web.php');
 require base_path('Modules/InstructorDashboard/Routes/web.php');
 require base_path('Modules/SessionCheckIn/Routes/web.php');
 require base_path('Modules/InstructorFeedback/Routes/web.php');
+require base_path('Modules/InstructorCalendar/Routes/web.php');
+require base_path('Modules/InstructorNotes/Routes/web.php');
+require base_path('Modules/SessionRescheduling/Routes/web.php');
