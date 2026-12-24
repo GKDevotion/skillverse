@@ -36,3 +36,4 @@ require base_path('Modules/Seo/Routes/web.php');
 require base_path('Modules/Bookmarks/Routes/web.php');
 require base_path('Modules/LearningPaths/Routes/web.php');
 require base_path('Modules/Projects/Routes/web.php');
+require base_path('Modules/Support/Routes/web.php');
