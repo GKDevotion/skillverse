@@ -73,3 +73,5 @@ require base_path('Modules/InstructorSessionExport/Routes/web.php');
 require base_path('Modules/SessionOperationsReport/Routes/admin.php');
 require base_path('Modules/PrivacyHistory/Routes/web.php');
 require base_path('Modules/PrivacyRequests/Routes/web.php');
+require base_path('Modules/PrivacyAdmin/Routes/admin.php');
+require base_path('Modules/ConsentAudit/Routes/admin.php');
