@@ -34,4 +34,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(\Modules\Content\Models\ContentItem::class, 'author_id');
     }
+
+    public function pointTransactions()
+    {
+        return $this->hasMany(\Modules\Gamification\Models\PointTransaction::class);
+    }
+
+    public function challengeCompletions()
+    {
+        return $this->hasMany(\Modules\Challenges\Models\ChallengeCompletion::class);
+    }
 }

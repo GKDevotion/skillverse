@@ -15,3 +15,6 @@ require base_path('Modules/Catalog/Routes/web.php');
 require base_path('Modules/Content/Routes/web.php');
 require base_path('Modules/Media/Routes/web.php');
 require base_path('Modules/Learning/Routes/web.php');
+require base_path('Modules/Assessment/Routes/web.php');
+require base_path('Modules/Challenges/Routes/web.php');
+require base_path('Modules/Gamification/Routes/web.php');
