@@ -30,3 +30,6 @@ require base_path('Modules/Profiles/Routes/web.php');
 require base_path('Modules/Instructors/Routes/web.php');
 require base_path('Modules/Certificates/Routes/web.php');
 require base_path('Modules/Referrals/Routes/web.php');
+require base_path('Modules/Moderation/Routes/web.php');
+require base_path('Modules/Communications/Routes/web.php');
+require base_path('Modules/Seo/Routes/web.php');
