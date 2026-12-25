@@ -1,0 +1,3 @@
+<form method="POST" action="{{ route('focus-zone-statement-disputes.workflow.update',$case) }}" class="card card-body mt-3">@csrf @method('PUT')
+<label class="form-label">Workflow status</label><select name="status" class="form-select mb-2">@foreach(['open','awaiting_supplier','under_review','on_hold','resolved','closed'] as $status)<option value="{{ $status }}" @selected($case->status===$status)>{{ ucfirst(str_replace('_',' ',$status)) }}</option>@endforeach</select>
+<label class="form-label">Internal status note (optional)</label><input name="workflow_note" class="form-control mb-3" maxlength="2000"><button class="btn btn-outline-primary">Update status</button></form>
