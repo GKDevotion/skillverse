@@ -89,6 +89,5 @@ require base_path('Modules/LearningStreaks/Routes/admin.php');
 require base_path('Modules/StudyFocus/Routes/web.php');
 require base_path('Modules/FocusGoals/Routes/web.php');
 require base_path('Modules/FocusInsights/Routes/web.php');
-require base_path('Modules/StudyFocus/Routes/web.php');
-require base_path('Modules/FocusGoals/Routes/web.php');
-require base_path('Modules/FocusInsights/Routes/web.php');
+require base_path('Modules/FocusReflections/Routes/web.php');
+require base_path('Modules/FocusPreferences/Routes/web.php');
