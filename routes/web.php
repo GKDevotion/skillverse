@@ -118,3 +118,6 @@ require base_path('Modules/ZoneMaintenance/Routes/web.php');
 require base_path('Modules/ZoneMaintenanceInsights/Routes/web.php');
 require base_path('Modules/FocusZoneInventory/Routes/web.php');
 require base_path('Modules/FocusZoneInventoryInsights/Routes/web.php');
+require base_path('Modules/FocusZoneSuppliers/Routes/web.php');
+require base_path('Modules/FocusZonePurchasing/Routes/web.php');
+require base_path('Modules/FocusZonePurchasingInsights/Routes/web.php');

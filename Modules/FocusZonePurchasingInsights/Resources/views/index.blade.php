@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Purchase Planning Insights</h2><p class="text-muted">Summary of your own purchase requests. Estimated totals are planning figures, not actual spend.</p>
+<div class="row g-3 mb-4">@foreach([['All requests',$summary->request_count??0],['Requested',$summary->requested_count??0],['Ordered',$summary->ordered_count??0],['Received',$summary->received_count??0]] as $s)<div class="col-md-3"><div class="card card-body"><small class="text-muted">{{$s[0]}}</small><h3>{{$s[1]}}</h3></div></div>@endforeach</div>
+<div class="card card-body mb-4"><small class="text-muted">Estimated request value (mixed currencies may be present)</small><h3>{{$summary->estimated_total??0}}</h3><small class="text-muted">Do not treat this as a converted or consolidated currency total.</small></div>
+<div class="row g-4"><div class="col-md-5"><h5>Requests by status</h5><table class="table"><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>@forelse($statuses as $s)<tr><td>{{ucfirst($s->status)}}</td><td>{{$s->total}}</td></tr>@empty<tr><td colspan="2">No requests.</td></tr>@endforelse</tbody></table></div>
+<div class="col-md-7"><h5>Recent requests</h5><table class="table table-sm"><thead><tr><th>Item</th><th>Quantity</th><th>Status</th><th>Estimate</th></tr></thead><tbody>@forelse($recent as $p)<tr><td>{{$p->item_name}}</td><td>{{$p->quantity}} {{$p->unit}}</td><td>{{$p->status}}</td><td>{{$p->estimated_unit_cost ? $p->currency.' '.$p->estimated_unit_cost : '—'}}</td></tr>@empty<tr><td colspan="4">No requests.</td></tr>@endforelse</tbody></table></div></div></div>
+@endsection
