@@ -155,3 +155,6 @@ require base_path('Modules/FocusZoneDisputeArchiveInsights/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeArchiveExport/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeArchiveActivity/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeArchiveRetention/Routes/web.php');
+require base_path('Modules/FocusZoneDisputeRetentionReviews/Routes/web.php');
+require base_path('Modules/FocusZoneDisputeLegalHolds/Routes/web.php');
+require base_path('Modules/FocusZoneDisputeArchiveCompliance/Routes/web.php');
