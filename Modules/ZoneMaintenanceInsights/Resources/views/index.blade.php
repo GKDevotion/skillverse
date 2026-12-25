@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Focus Zone Maintenance Insights</h2><p class="text-muted">Last 30 days: {{\Carbon\Carbon::parse($from)->format('d M')}} – {{\Carbon\Carbon::parse($to)->format('d M Y')}}</p>
+<div class="row g-3 mb-4">@foreach([['Completions',$summary->completed_tasks??0],['Time spent',($summary->total_minutes??0).' min'],['Active days',$summary->active_days??0]] as $stat)<div class="col-md-4"><div class="card card-body"><small class="text-muted">{{$stat[0]}}</small><h3>{{$stat[1]}}</h3></div></div>@endforeach</div>
+<h5>By maintenance type</h5><div class="table-responsive"><table class="table"><thead><tr><th>Type</th><th>Completions</th><th>Minutes</th></tr></thead><tbody>@forelse($types as $row)<tr><td>{{ucfirst($row->maintenance_type)}}</td><td>{{$row->completions}}</td><td>{{$row->minutes}}</td></tr>@empty<tr><td colspan="3">No maintenance completions yet.</td></tr>@endforelse</tbody></table></div>
+<h5 class="mt-4">Daily activity</h5><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Date</th><th>Completions</th><th>Minutes</th></tr></thead><tbody>@forelse($daily as $row)<tr><td>{{\Carbon\Carbon::parse($row->completed_on)->format('d M Y')}}</td><td>{{$row->completions}}</td><td>{{$row->minutes}}</td></tr>@empty<tr><td colspan="3">No activity in this period.</td></tr>@endforelse</tbody></table></div></div>
+@endsection

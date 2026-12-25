@@ -114,3 +114,5 @@ require base_path('Modules/FocusZoneSessions/Routes/web.php');
 require base_path('Modules/FocusZoneInsights/Routes/web.php');
 require base_path('Modules/ZoneChecklist/Routes/web.php');
 require base_path('Modules/ZoneChecklistInsights/Routes/web.php');
+require base_path('Modules/ZoneMaintenance/Routes/web.php');
+require base_path('Modules/ZoneMaintenanceInsights/Routes/web.php');
