@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h1 class="h4">Escalation History · {{ $case->case_number }}</h1>@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+<form method="POST" action="{{ route('focus-zone-statement-disputes.escalations.store',$case) }}" class="card card-body mb-4">@csrf
+<div class="row g-3"><div class="col-md-6"><label class="form-label">Escalation level</label><select name="escalation_level" class="form-select"><option value="level_1">Level 1</option><option value="level_2">Level 2</option><option value="management">Management</option></select></div><div class="col-md-6"><label class="form-label">Trigger</label><select name="trigger_type" class="form-select"><option value="response_overdue">Response overdue</option><option value="resolution_overdue">Resolution overdue</option><option value="risk_review">Risk review</option><option value="manual">Manual escalation</option></select></div></div>
+<label class="form-label mt-3">Note (optional)</label><textarea name="note" class="form-control mb-3" rows="3" maxlength="3000"></textarea><button class="btn btn-primary">Record escalation</button></form>
+<div class="list-group">@forelse($history as $item)<div class="list-group-item"><div class="d-flex justify-content-between"><strong>{{ ucfirst(str_replace('_',' ',$item->escalation_level)) }}</strong><small>{{ $item->escalated_at?->format('d M Y H:i') }}</small></div><div>{{ ucfirst(str_replace('_',' ',$item->trigger_type)) }}</div><p class="mb-0 text-muted">{{ $item->note }}</p></div>@empty<div class="list-group-item text-muted">No escalations recorded.</div>@endforelse</div></div>
+@endsection

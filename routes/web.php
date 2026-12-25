@@ -143,3 +143,6 @@ require base_path('Modules/FocusZoneStatementDisputeResolution/Routes/web.php');
 require base_path('Modules/FocusZoneStatementDisputeUpdates/Routes/web.php');
 require base_path('Modules/FocusZoneStatementDisputeWorkflow/Routes/web.php');
 require base_path('Modules/FocusZoneStatementDisputeReports/Routes/web.php');
+require base_path('Modules/FocusZoneStatementDisputeSla/Routes/web.php');
+require base_path('Modules/FocusZoneStatementDisputeEscalations/Routes/web.php');
+require base_path('Modules/FocusZoneStatementDisputeSlaReports/Routes/web.php');
