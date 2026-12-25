@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Receiving Insights</h2><p class="text-muted">A private summary of receipts recorded in your account.</p>
+<div class="row g-3 mb-4">@foreach([['Receipts',$stats->receipt_count??0],['Units received',$stats->units_received??0],['Open purchase requests',$pending]] as $x)<div class="col-md-4"><div class="card card-body"><small class="text-muted">{{$x[0]}}</small><h3>{{$x[1]}}</h3></div></div>@endforeach</div>
+<div class="card card-body mb-4"><small class="text-muted">Recorded receipt value</small><h3>{{$stats->recorded_value??0}}</h3><small class="text-muted">This sum may mix currencies; it is not a converted accounting total and excludes receipts without actual unit cost.</small></div>
+<h5>Monthly receiving activity</h5><div class="table-responsive"><table class="table"><thead><tr><th>Month</th><th>Receipts</th><th>Units</th></tr></thead><tbody>@forelse($monthly as $m)<tr><td>{{$m->month}}</td><td>{{$m->receipts}}</td><td>{{$m->units}}</td></tr>@empty<tr><td colspan="3">No receipts in this period.</td></tr>@endforelse</tbody></table></div>
+<h5 class="mt-4">Latest receipts</h5><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Item</th><th>Quantity</th><th>Actual unit cost</th><th>Date</th></tr></thead><tbody>@forelse($latest as $p)<tr><td>{{$p->item_name}}</td><td>{{$p->quantity_received}}</td><td>{{$p->actual_unit_cost ? $p->currency.' '.$p->actual_unit_cost : '—'}}</td><td>{{$p->received_at}}</td></tr>@empty<tr><td colspan="4">No receipts recorded.</td></tr>@endforelse</tbody></table></div></div>
+@endsection
