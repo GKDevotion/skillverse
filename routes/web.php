@@ -91,3 +91,6 @@ require base_path('Modules/FocusGoals/Routes/web.php');
 require base_path('Modules/FocusInsights/Routes/web.php');
 require base_path('Modules/FocusReflections/Routes/web.php');
 require base_path('Modules/FocusPreferences/Routes/web.php');
+require base_path('Modules/FocusTemplates/Routes/web.php');
+require base_path('Modules/DailyFocusTargets/Routes/web.php');
+require base_path('Modules/FocusLabels/Routes/web.php');

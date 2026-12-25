@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Support\Facades\Route; use Modules\FocusLabels\Http\Controllers\FocusLabelController;
+Route::middleware(['web','auth'])->prefix('my-focus-labels')->name('focus-labels.')->group(function(){Route::get('/',[FocusLabelController::class,'index'])->name('index');Route::post('/',[FocusLabelController::class,'store'])->middleware('throttle:20,1')->name('store');Route::post('/attach',[FocusLabelController::class,'attach'])->middleware('throttle:30,1')->name('attach');Route::delete('/{id}',[FocusLabelController::class,'destroy'])->whereNumber('id')->name('destroy');});

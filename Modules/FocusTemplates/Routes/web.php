@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Support\Facades\Route; use Modules\FocusTemplates\Http\Controllers\FocusTemplateController;
+Route::middleware(['web','auth'])->prefix('my-focus-templates')->name('focus-templates.')->group(function(){Route::get('/',[FocusTemplateController::class,'index'])->name('index');Route::post('/',[FocusTemplateController::class,'store'])->middleware('throttle:20,1')->name('store');Route::delete('/{id}',[FocusTemplateController::class,'destroy'])->whereNumber('id')->name('destroy');});

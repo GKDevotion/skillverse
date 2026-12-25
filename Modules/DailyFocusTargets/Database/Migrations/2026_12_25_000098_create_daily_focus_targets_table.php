@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{if(!Schema::hasTable('daily_focus_targets'))Schema::create('daily_focus_targets',function(Blueprint $t){$t->id();$t->foreignId('user_id')->constrained()->cascadeOnDelete();$t->unsignedSmallInteger('target_minutes')->default(60);$t->date('target_date');$t->timestamps();$t->unique(['user_id','target_date'],'dft_user_date_uq');});}public function down():void{Schema::dropIfExists('daily_focus_targets');}};
