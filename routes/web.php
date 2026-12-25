@@ -131,3 +131,6 @@ require base_path('Modules/FocusZoneQuoteInsights/Routes/web.php');
 require base_path('Modules/FocusZonePurchaseOrders/Routes/web.php');
 require base_path('Modules/FocusZonePurchaseOrderWorkflow/Routes/web.php');
 require base_path('Modules/FocusZonePurchaseOrderInsights/Routes/web.php');
+require base_path('Modules/FocusZonePurchaseOrderNotes/Routes/web.php');
+require base_path('Modules/FocusZonePurchaseOrderMilestones/Routes/web.php');
+require base_path('Modules/FocusZonePurchaseOrderTracking/Routes/web.php');

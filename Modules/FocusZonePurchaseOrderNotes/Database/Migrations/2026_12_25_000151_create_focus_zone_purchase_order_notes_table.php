@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { if(!Schema::hasTable('focus_zone_purchase_order_notes')) Schema::create('focus_zone_purchase_order_notes',function(Blueprint $t){$t->id();$t->unsignedBigInteger('user_id')->index();$t->unsignedBigInteger('purchase_order_id')->index();$t->string('note_type',24)->default('general');$t->text('note');$t->timestamp('noted_at')->useCurrent();$t->timestamps();$t->index(['user_id','purchase_order_id','noted_at'],'fzpon_user_order_date_idx');});} public function down():void{Schema::dropIfExists('focus_zone_purchase_order_notes');}};
