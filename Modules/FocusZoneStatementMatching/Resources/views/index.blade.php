@@ -1,0 +1,11 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h1 class="h4">Statement-to-Invoice Matching</h1><p class="text-muted">Suggestions use an exact reference match when available; otherwise supplier and amount. Review every suggestion before confirming.</p>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+<div class="row g-3">@forelse($lines as $line)<div class="col-12"><div class="card"><div class="card-body"><div class="d-flex justify-content-between"><strong>#{{ $line->id }} · {{ $line->supplier_name }}</strong><span class="badge bg-secondary">{{ ucfirst($line->match_status) }}</span></div><div class="small text-muted mb-3">{{ $line->statement_date?->format('d M Y') }} · Ref {{ $line->reference_number ?: '—' }} · {{ $line->currency }} {{ number_format(max((float)$line->debit_amount,(float)$line->credit_amount),2) }}</div>
+@if(($suggestions[$line->id]??collect())->isEmpty())<p class="text-muted mb-0">No suggested invoice found. You can review the invoice register and leave this entry unmatched.</p>
+@else @foreach($suggestions[$line->id] as $invoice)<form method="POST" action="{{ route('focus-zone-statement-matching.match',$line) }}" class="d-flex flex-wrap gap-2 align-items-center mb-2">@csrf<input type="hidden" name="invoice_id" value="{{ $invoice->id }}"><span class="flex-grow-1">{{ $invoice->invoice_number }} · {{ $invoice->supplier_name }} · {{ $invoice->currency }} {{ number_format((float)$invoice->invoice_total,2) }}</span><input name="note" class="form-control form-control-sm" style="max-width:220px" placeholder="Optional match note"><button class="btn btn-sm btn-primary">Confirm match</button></form>@endforeach @endif
+@if($line->invoice_id)<form method="POST" action="{{ route('focus-zone-statement-matching.unmatch',$line) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Remove current match</button></form>@endif
+<a class="small d-inline-block mt-2" href="{{ route('focus-zone-statement-match-history.index',$line) }}">View match history</a>
+</div></div></div>@empty<div class="col-12"><div class="alert alert-light">No unmatched or review entries.</div></div>@endforelse</div><div class="mt-3">{{ $lines->links() }}</div></div>
+@endsection
