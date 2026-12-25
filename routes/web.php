@@ -103,3 +103,6 @@ require base_path('Modules/FocusMilestoneReports/Routes/web.php');
 require base_path('Modules/FocusArchive/Routes/web.php');
 require base_path('Modules/FocusPeriodComparison/Routes/web.php');
 require base_path('Modules/FocusTimeInsights/Routes/web.php');
+require base_path('Modules/DistractionCategories/Routes/web.php');
+require base_path('Modules/DistractionLog/Routes/web.php');
+require base_path('Modules/DistractionInsights/Routes/web.php');
