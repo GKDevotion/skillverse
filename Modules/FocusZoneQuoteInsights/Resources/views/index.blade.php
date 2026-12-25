@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Supplier Quote Insights</h2><p class="text-muted">Private summary of quote decisions and selected supplier prices.</p>
+<div class="row g-3 mb-4">@foreach([['Total quotes',$stats->total_quotes??0],['Pending',$stats->pending_quotes??0],['Selected',$stats->selected_quotes??0],['Expired pending',$stats->expired_pending??0]] as $x)<div class="col-md-3"><div class="card card-body"><small class="text-muted">{{$x[0]}}</small><h3>{{$x[1]}}</h3></div></div>@endforeach</div>
+<h5>Selected quotes by currency</h5><div class="table-responsive"><table class="table"><thead><tr><th>Currency</th><th>Selected quotes</th><th>Average unit price</th></tr></thead><tbody>@forelse($byCurrency as $c)<tr><td>{{$c->currency}}</td><td>{{$c->selected_count}}</td><td>{{$c->average_unit_price}}</td></tr>@empty<tr><td colspan="3">No selected quotes.</td></tr>@endforelse</tbody></table></div>
+<h5 class="mt-4">Recently selected quotes</h5><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Inventory item</th><th>Quoted product</th><th>Price</th><th>MOQ</th><th>Decision date</th></tr></thead><tbody>@forelse($selected as $s)<tr><td>#{{$s->inventory_item_id}}</td><td>{{$s->quoted_item_name}}</td><td>{{$s->currency}} {{$s->unit_price}}</td><td>{{$s->minimum_quantity}}</td><td>{{$s->decision_at}}</td></tr>@empty<tr><td colspan="5">No selected quotes yet.</td></tr>@endforelse</tbody></table></div></div>
+@endsection
