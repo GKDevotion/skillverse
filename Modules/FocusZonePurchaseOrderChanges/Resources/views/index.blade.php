@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Purchase Order Amendments</h2><p>{{$order->order_number}} · {{$order->item_name}}</p><a class="btn btn-outline-secondary mb-3" href="{{route('focus-zone-purchase-orders.show',$order)}}">Back to order</a>
+@if(session('success'))<div class="alert alert-success">{{session('success')}}</div>@endif
+@if($errors->any())<div class="alert alert-danger">{{$errors->first()}}</div>@endif
+@if(in_array($order->status,['draft','sent']))<form method="POST" action="{{route('focus-zone-purchase-order-changes.store',$order)}}" class="card card-body mb-4">@csrf
+<div class="row g-2"><div class="col-md-3"><select class="form-select" name="field_name"><option value="quantity">Quantity</option><option value="unit_price">Unit price</option><option value="expected_on">Expected date</option><option value="terms">Terms / notes</option></select></div><div class="col-md-5"><input class="form-control" name="new_value" required placeholder="New value"></div><div class="col-md-4"><input class="form-control" name="reason" placeholder="Reason for change"></div><div class="col-12"><button class="btn btn-primary">Apply amendment</button></div></div></form>@else<div class="alert alert-info">This order is not editable in the amendment workflow because its status is {{$order->status}}.</div>@endif
+<h5>Change history</h5>@forelse($changes as $c)<div class="card card-body mb-2"><strong>{{ucfirst(str_replace('_',' ',$c->field_name))}}</strong><div>Previous: {{ $c->old_value ?: '—' }} · New: {{ $c->new_value ?: '—' }}</div>@if($c->reason)<small>Reason: {{$c->reason}}</small>@endif<small class="text-muted">{{$c->changed_at?->format('d M Y, h:i A')}}</small></div>@empty<p>No amendments recorded.</p>@endforelse{{$changes->links()}}</div>
+@endsection
