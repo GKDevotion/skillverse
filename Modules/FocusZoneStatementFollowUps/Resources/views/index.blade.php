@@ -1,0 +1,16 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h1 class="h4 mb-3">Statement Follow-up Actions</h1>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="alert alert-danger">{{ $errors->first() }}</div>@endif
+<div class="card mb-3"><div class="card-header">Create follow-up</div><div class="card-body"><form method="POST" action="{{ route('focus-zone-statement-follow-ups.store') }}">@csrf
+<div class="row g-2"><div class="col-md-4"><label class="form-label">Statement entry</label><select name="statement_line_id" class="form-select" required><option value="">Select unmatched/review entry</option>@foreach($lines as $line)<option value="{{ $line->id }}">#{{ $line->id }} · {{ $line->supplier_name }} · {{ $line->statement_date?->format('d M Y') }} · {{ $line->currency }} {{ number_format((float)$line->debit_amount+(float)$line->credit_amount,2) }}</option>@endforeach</select></div>
+<div class="col-md-3"><label class="form-label">Action</label><select name="action_type" class="form-select">@foreach(['contact_supplier','check_invoice','request_document','internal_review','other'] as $type)<option value="{{ $type }}">{{ ucwords(str_replace('_',' ',$type)) }}</option>@endforeach</select></div>
+<div class="col-md-3"><label class="form-label">Subject</label><input name="subject" class="form-control" maxlength="180" required></div>
+<div class="col-md-2"><label class="form-label">Due date</label><input type="date" name="due_on" class="form-control"></div>
+<div class="col-md-10"><label class="form-label">Details</label><input name="details" class="form-control" maxlength="3000"></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Create</button></div></div></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>Subject</th><th>Statement ID</th><th>Action</th><th>Due</th><th>Status</th><th>Update</th></tr></thead><tbody>
+@forelse($followUps as $item)<tr><td>{{ $item->subject }}<div class="small text-muted">{{ $item->details }}</div></td><td>#{{ $item->statement_line_id }}</td><td>{{ ucwords(str_replace('_',' ',$item->action_type)) }}</td><td>{{ $item->due_on?->format('d M Y') ?? '—' }}</td><td>{{ ucfirst(str_replace('_',' ',$item->status)) }}</td><td><form method="POST" action="{{ route('focus-zone-statement-follow-ups.update',$item) }}" class="d-flex gap-1">@csrf @method('PATCH')<select name="status" class="form-select form-select-sm">@foreach(['open','in_progress','completed','cancelled'] as $s)<option value="{{ $s }}" @selected($item->status===$s)>{{ ucfirst(str_replace('_',' ',$s)) }}</option>@endforeach</select><button class="btn btn-sm btn-outline-primary">Save</button></form><form method="POST" action="{{ route('focus-zone-statement-follow-ups.destroy',$item) }}" class="mt-1">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+@empty<tr><td colspan="6" class="text-center text-muted py-4">No follow-up actions.</td></tr>@endforelse
+</tbody></table></div><div class="card-body">{{ $followUps->links() }}</div></div></div>
+@endsection
