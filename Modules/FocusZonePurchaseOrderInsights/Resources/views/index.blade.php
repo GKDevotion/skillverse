@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><h2>Purchase Order Insights</h2><p class="text-muted">Private summary of your purchase order records.</p>
+<div class="row g-3 mb-4">@foreach([['All orders',$stats->total_orders??0],['Draft',$stats->draft_orders??0],['Sent',$stats->sent_orders??0],['Acknowledged',$stats->acknowledged_orders??0],['Cancelled',$stats->cancelled_orders??0]] as $x)<div class="col-md"><div class="card card-body"><small class="text-muted">{{$x[0]}}</small><h3>{{$x[1]}}</h3></div></div>@endforeach</div>
+<h5>Sent and acknowledged order values by currency</h5><div class="table-responsive"><table class="table"><thead><tr><th>Currency</th><th>Orders</th><th>Value</th></tr></thead><tbody>@forelse($byCurrency as $c)<tr><td>{{$c->currency}}</td><td>{{$c->order_count}}</td><td>{{$c->order_value}}</td></tr>@empty<tr><td colspan="3">No sent or acknowledged orders.</td></tr>@endforelse</tbody></table></div>
+<h5 class="mt-4">Recent orders</h5><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Order</th><th>Item</th><th>Qty</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>@forelse($recent as $o)<tr><td>{{$o->order_number}}</td><td>{{$o->item_name}}</td><td>{{$o->quantity}}</td><td>{{$o->currency}} {{$o->line_total}}</td><td>{{$o->status}}</td><td>{{$o->ordered_on}}</td></tr>@empty<tr><td colspan="6">No orders.</td></tr>@endforelse</tbody></table></div></div>
+@endsection
