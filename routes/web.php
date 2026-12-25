@@ -109,3 +109,6 @@ require base_path('Modules/DistractionInsights/Routes/web.php');
 require base_path('Modules/DistractionStrategies/Routes/web.php');
 require base_path('Modules/DistractionRecovery/Routes/web.php');
 require base_path('Modules/DistractionRecoveryInsights/Routes/web.php');
+require base_path('Modules/FocusZones/Routes/web.php');
+require base_path('Modules/FocusZoneSessions/Routes/web.php');
+require base_path('Modules/FocusZoneInsights/Routes/web.php');
