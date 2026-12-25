@@ -1,0 +1,8 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><div class="d-flex justify-content-between align-items-center"><h1 class="h4">SLA Reminder Register</h1><form method="POST" action="{{ route('focus-zone-dispute-sla-reminders.generate') }}">@csrf<button class="btn btn-primary">Generate due reminders</button></form></div>
+@if(session('success'))<div class="alert alert-success mt-3">{{ session('success') }}</div>@endif
+<div class="table-responsive card mt-3"><table class="table mb-0"><thead><tr><th>Case</th><th>Type</th><th>Due at</th><th>Recorded</th><th>Status / Note</th><th>Update</th></tr></thead><tbody>
+@forelse($items as $item)<tr><td>#{{ $item->dispute_id }}</td><td>{{ ucfirst($item->reminder_type) }}</td><td>{{ $item->due_at?->format('d M Y H:i') }}</td><td>{{ $item->recorded_at?->format('d M Y H:i') }}</td><td>{{ ucfirst($item->status) }}<br><small>{{ $item->note }}</small></td><td><form method="POST" action="{{ route('focus-zone-dispute-sla-reminders.update',$item) }}">@csrf @method('PUT')<select name="status" class="form-select form-select-sm mb-1">@foreach(['recorded','reviewed','actioned','dismissed'] as $v)<option value="{{ $v }}" @selected($item->status===$v)>{{ ucfirst($v) }}</option>@endforeach</select><input name="note" class="form-control form-control-sm mb-1" value="{{ $item->note }}"><button class="btn btn-sm btn-outline-primary">Save</button></form></td></tr>@empty<tr><td colspan="6" class="text-center text-muted py-4">No reminders recorded.</td></tr>@endforelse
+</tbody></table></div><div class="mt-3">{{ $items->links() }}</div></div>
+@endsection
