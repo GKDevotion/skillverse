@@ -1,0 +1,7 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4"><a href="{{ route('focus-zone-supplier-credit-notes.index') }}" class="btn btn-sm btn-outline-secondary mb-3">Back</a><h1 class="h4">{{ $creditNote->credit_note_number }}</h1>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+<div class="card"><div class="card-body"><p><strong>Supplier:</strong> {{ $creditNote->supplier_name }}</p><p><strong>Date:</strong> {{ $creditNote->credit_date?->format('d M Y') }}</p><p><strong>Amount:</strong> {{ $creditNote->currency }} {{ number_format((float)$creditNote->credit_total,2) }}</p><p><strong>Reason:</strong> {{ str_replace('_',' ',ucfirst($creditNote->reason)) }}</p><p><strong>Note:</strong> {{ $creditNote->note ?: '—' }}</p>
+<form method="POST" action="{{ route('focus-zone-supplier-credit-notes.update',$creditNote) }}">@csrf @method('PATCH')<div class="row g-2"><div class="col-md-4"><label class="form-label">Status</label><select name="status" class="form-select">@foreach(['open','accepted','disputed','applied','void'] as $status)<option value="{{ $status }}" @selected($creditNote->status===$status)>{{ ucfirst($status) }}</option>@endforeach</select></div><div class="col-md-6"><label class="form-label">Note</label><input name="note" class="form-control" value="{{ $creditNote->note }}"></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Update</button></div></div></form></div></div></div>
+@endsection
