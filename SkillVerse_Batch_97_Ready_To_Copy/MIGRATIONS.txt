@@ -1,0 +1,14 @@
+Run from the Laravel project root, in order:
+
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceIncidentRegister/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceRiskAssessments/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceAuditSchedules/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceAuditFindings/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceRemediationPlans/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceKeyPerformanceIndicators/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceReviewCalendar/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceIssueEscalations/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceDecisionRegister/Database/Migrations
+php artisan migrate --path=Modules/FocusZoneRetentionGovernanceAssuranceReports/Database/Migrations
+
+php artisan optimize:clear

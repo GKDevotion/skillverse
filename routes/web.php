@@ -249,3 +249,13 @@ require base_path('Modules/FocusZoneRetentionGovernancePolicyReviews/Routes/web.
 require base_path('Modules/FocusZoneRetentionGovernanceComplianceChecks/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceTrainingRecords/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceAnnualPlans/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceIncidentRegister/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceRiskAssessments/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceAuditSchedules/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceAuditFindings/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceRemediationPlans/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceKeyPerformanceIndicators/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceReviewCalendar/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceIssueEscalations/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceDecisionRegister/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceAssuranceReports/Routes/web.php');

@@ -1,0 +1,14 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4">
+    <h3>{{ isset($record) ? 'Edit' : 'Create' }} Governance Assurance Reports</h3>
+    <div class="card mt-3"><div class="card-body">
+        <form method="POST" action="{{ isset($record) ? route('focus_zone_retention_governance_assurance_reports.update', $record) : route('focus_zone_retention_governance_assurance_reports.store') }}">
+            @csrf @if(isset($record)) @method('PUT') @endif
+            <div class="mb-3"><label class="form-label">Report title</label><input type="text" name="report_title" class="form-control" value="{{ old('report_title', $record->report_title ?? '') }}">@error('report_title')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Reporting period</label><input type="text" name="reporting_period" class="form-control" value="{{ old('reporting_period', $record->reporting_period ?? '') }}">@error('reporting_period')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Prepared by</label><input type="text" name="prepared_by" class="form-control" value="{{ old('prepared_by', $record->prepared_by ?? '') }}">@error('prepared_by')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Issue date</label><input type="date" name="issue_date" class="form-control" value="{{ old('issue_date', isset($record) && $record->issue_date ? $record->issue_date->format('Y-m-d') : '') }}">@error('issue_date')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Assurance rating</label><select name="assurance_rating" class="form-select" required><option value="Low" @selected(old("assurance_rating", $record->assurance_rating ?? "") === "Low")>Low</option><option value="Medium" @selected(old("assurance_rating", $record->assurance_rating ?? "") === "Medium")>Medium</option><option value="High" @selected(old("assurance_rating", $record->assurance_rating ?? "") === "High")>High</option><option value="Critical" @selected(old("assurance_rating", $record->assurance_rating ?? "") === "Critical")>Critical</option></select>@error('assurance_rating')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Summary</label><textarea name="summary" class="form-control" rows="3">{{ old('summary', $record->summary ?? '') }}</textarea>@error('summary')<div class="text-danger small">{{ $message }}</div>@enderror</div>
+            <button class="btn btn-primary">Save</button>
+            <a class="btn btn-outline-secondary" href="{{ route('focus_zone_retention_governance_assurance_reports.index') }}">Cancel</a>
+        </form>
+    </div></div>
+</div>
+@endsection

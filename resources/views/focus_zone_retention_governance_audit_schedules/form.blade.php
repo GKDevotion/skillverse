@@ -1,0 +1,14 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4">
+    <h3>{{ isset($record) ? 'Edit' : 'Create' }} Governance Audit Schedule</h3>
+    <div class="card mt-3"><div class="card-body">
+        <form method="POST" action="{{ isset($record) ? route('focus_zone_retention_governance_audit_schedules.update', $record) : route('focus_zone_retention_governance_audit_schedules.store') }}">
+            @csrf @if(isset($record)) @method('PUT') @endif
+            <div class="mb-3"><label class="form-label">Audit title</label><input type="text" name="audit_title" class="form-control" value="{{ old('audit_title', $record->audit_title ?? '') }}">@error('audit_title')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Audit scope</label><textarea name="audit_scope" class="form-control" rows="3">{{ old('audit_scope', $record->audit_scope ?? '') }}</textarea>@error('audit_scope')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Planned start</label><input type="date" name="planned_start" class="form-control" value="{{ old('planned_start', isset($record) && $record->planned_start ? $record->planned_start->format('Y-m-d') : '') }}">@error('planned_start')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Planned end</label><input type="date" name="planned_end" class="form-control" value="{{ old('planned_end', isset($record) && $record->planned_end ? $record->planned_end->format('Y-m-d') : '') }}">@error('planned_end')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Lead auditor</label><input type="text" name="lead_auditor" class="form-control" value="{{ old('lead_auditor', $record->lead_auditor ?? '') }}">@error('lead_auditor')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Status</label><select name="status" class="form-select" required><option value="Draft" @selected(old("status", $record->status ?? "") === "Draft")>Draft</option><option value="In Progress" @selected(old("status", $record->status ?? "") === "In Progress")>In Progress</option><option value="Completed" @selected(old("status", $record->status ?? "") === "Completed")>Completed</option><option value="On Hold" @selected(old("status", $record->status ?? "") === "On Hold")>On Hold</option></select>@error('status')<div class="text-danger small">{{ $message }}</div>@enderror</div>
+            <button class="btn btn-primary">Save</button>
+            <a class="btn btn-outline-secondary" href="{{ route('focus_zone_retention_governance_audit_schedules.index') }}">Cancel</a>
+        </form>
+    </div></div>
+</div>
+@endsection

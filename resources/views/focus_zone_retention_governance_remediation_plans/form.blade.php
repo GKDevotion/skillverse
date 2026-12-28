@@ -1,0 +1,14 @@
+@extends('layouts.app')
+@section('content')
+<div class="container py-4">
+    <h3>{{ isset($record) ? 'Edit' : 'Create' }} Governance Remediation Plans</h3>
+    <div class="card mt-3"><div class="card-body">
+        <form method="POST" action="{{ isset($record) ? route('focus_zone_retention_governance_remediation_plans.update', $record) : route('focus_zone_retention_governance_remediation_plans.store') }}">
+            @csrf @if(isset($record)) @method('PUT') @endif
+            <div class="mb-3"><label class="form-label">Finding reference</label><input type="text" name="finding_reference" class="form-control" value="{{ old('finding_reference', $record->finding_reference ?? '') }}">@error('finding_reference')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Plan title</label><input type="text" name="plan_title" class="form-control" value="{{ old('plan_title', $record->plan_title ?? '') }}">@error('plan_title')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Action owner</label><input type="text" name="action_owner" class="form-control" value="{{ old('action_owner', $record->action_owner ?? '') }}">@error('action_owner')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Target date</label><input type="date" name="target_date" class="form-control" value="{{ old('target_date', isset($record) && $record->target_date ? $record->target_date->format('Y-m-d') : '') }}">@error('target_date')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Progress status</label><select name="progress_status" class="form-select" required><option value="Draft" @selected(old("progress_status", $record->progress_status ?? "") === "Draft")>Draft</option><option value="In Progress" @selected(old("progress_status", $record->progress_status ?? "") === "In Progress")>In Progress</option><option value="Completed" @selected(old("progress_status", $record->progress_status ?? "") === "Completed")>Completed</option><option value="On Hold" @selected(old("progress_status", $record->progress_status ?? "") === "On Hold")>On Hold</option></select>@error('progress_status')<div class="text-danger small">{{ $message }}</div>@enderror</div><div class="mb-3"><label class="form-label">Plan details</label><textarea name="plan_details" class="form-control" rows="3">{{ old('plan_details', $record->plan_details ?? '') }}</textarea>@error('plan_details')<div class="text-danger small">{{ $message }}</div>@enderror</div>
+            <button class="btn btn-primary">Save</button>
+            <a class="btn btn-outline-secondary" href="{{ route('focus_zone_retention_governance_remediation_plans.index') }}">Cancel</a>
+        </form>
+    </div></div>
+</div>
+@endsection
