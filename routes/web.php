@@ -349,3 +349,13 @@ require base_path('routes/modules/privacy-request-regulator-response-records.php
 require base_path('routes/modules/privacy-request-export-verification-records.php');
 require base_path('routes/modules/privacy-request-closure-evidence-reviews.php');
 require base_path('routes/modules/privacy-request-operational-insights.php');
+require base_path('routes/modules/privacy-request-workload-allocations.php');
+require base_path('routes/modules/privacy-request-queue-reviews.php');
+require base_path('routes/modules/privacy-request-reopening-records.php');
+require base_path('routes/modules/privacy-request-followup-schedules.php');
+require base_path('routes/modules/privacy-request-translation-records.php');
+require base_path('routes/modules/privacy-request-accessibility-reviews.php');
+require base_path('routes/modules/privacy-request-redaction-reviews.php');
+require base_path('routes/modules/privacy-request-secure-delivery-logs.php');
+require base_path('routes/modules/privacy-request-reconciliation-records.php');
+require base_path('routes/modules/privacy-request-service-improvement-reviews.php');
