@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Milestone Reminders</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><main class="container py-4"><h1 class="h3 mb-3">Milestone Reminder Planner</h1>
+@if(session('success'))<div class="alert alert-info">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<div class="card mb-4"><div class="card-body"><form method="POST" action="{{ route('focus-zone.retention-milestone-reminders.store') }}">@csrf
+<div class="row g-3"><div class="col-md-4"><label class="form-label">Milestone</label><select class="form-select" name="milestone_id" required><option value="">Select milestone</option>@foreach($milestones as $m)<option value="{{ $m->id }}">{{ $m->milestone_title }}</option>@endforeach</select></div>
+<div class="col-md-3"><label class="form-label">Reminder date/time</label><input class="form-control" type="datetime-local" name="remind_at" required></div>
+<div class="col-md-2"><label class="form-label">Channel</label><select class="form-select" name="channel"><option value="in_app">In-app</option><option value="email">Email (planned)</option></select></div>
+<div class="col-md-3"><label class="form-label">Note</label><input class="form-control" name="note" maxlength="2000"></div></div><button class="btn btn-primary mt-3">Save reminder plan</button></form></div></div>
+<div class="alert alert-warning">This package records reminder plans only. It does not send email, push, or in-app notifications.</div>
+<div class="card"><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>Milestone ID</th><th>Remind at</th><th>Channel</th><th>Status</th><th>Update</th></tr></thead><tbody>
+@forelse($reminders as $r)<tr><td>{{ $r->milestone_id }}</td><td>{{ $r->remind_at->format('d M Y H:i') }}</td><td>{{ strtoupper($r->channel) }}</td><td>{{ ucfirst($r->status) }}</td><td><form method="POST" action="{{ route('focus-zone.retention-milestone-reminders.update',$r) }}">@csrf @method('PATCH')<div class="input-group input-group-sm"><select name="status" class="form-select"><option value="planned" @selected($r->status==='planned')>Planned</option><option value="completed" @selected($r->status==='completed')>Completed</option><option value="cancelled" @selected($r->status==='cancelled')>Cancelled</option></select><button class="btn btn-outline-primary">Save</button></div></form></td></tr>@empty<tr><td colspan="5" class="text-center text-muted">No reminders planned.</td></tr>@endforelse
+</tbody></table></div><div class="p-3">{{ $reminders->links() }}</div></div></main></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Milestone Updates</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><main class="container py-4"><h1 class="h3 mb-3">Milestone Updates & Notes</h1>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<div class="card mb-4"><div class="card-body"><form method="POST" action="{{ route('focus-zone.retention-milestone-updates.store') }}">@csrf
+<div class="row g-3"><div class="col-md-5"><label class="form-label">Milestone</label><select class="form-select" name="milestone_id" required><option value="">Select milestone</option>@foreach($milestones as $m)<option value="{{ $m->id }}">{{ $m->action_title }} — {{ $m->milestone_title }}</option>@endforeach</select></div>
+<div class="col-md-3"><label class="form-label">Update type</label><select class="form-select" name="update_type"><option value="progress">Progress</option><option value="blocker">Blocker</option><option value="decision">Decision</option><option value="completion_note">Completion note</option></select></div>
+<div class="col-md-4"><label class="form-label">Update note</label><textarea class="form-control" name="update_note" rows="2" maxlength="5000" required></textarea></div></div><button class="btn btn-primary mt-3">Record update</button></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>Date</th><th>Milestone ID</th><th>Type</th><th>Update</th><th></th></tr></thead><tbody>
+@forelse($updates as $u)<tr><td>{{ $u->created_at->format('d M Y H:i') }}</td><td>{{ $u->milestone_id }}</td><td>{{ ucfirst(str_replace('_',' ',$u->update_type)) }}</td><td>{{ $u->update_note }}</td><td><form method="POST" action="{{ route('focus-zone.retention-milestone-updates.destroy',$u) }}">@csrf @method('DELETE')<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>@empty<tr><td colspan="5" class="text-center text-muted">No milestone updates yet.</td></tr>@endforelse
+</tbody></table></div><div class="p-3">{{ $updates->links() }}</div></div></main></body></html>
