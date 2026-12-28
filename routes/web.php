@@ -161,3 +161,6 @@ require base_path('Modules/FocusZoneDisputeArchiveCompliance/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeRetentionPolicies/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeRetentionAssignments/Routes/web.php');
 require base_path('Modules/FocusZoneDisputeRetentionSchedule/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionReviewReminders/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionReviewCompletion/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionComplianceReports/Routes/web.php');
