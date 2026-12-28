@@ -1,72 +1,72 @@
 [
   {
-    "package": 326,
-    "name": "Governance Data Access Requests",
-    "table": "focus_zone_retention_governance_data_access_requests",
-    "url": "/my-focus-zone-retention-governance-data-access-requests",
-    "route_prefix": "governance-data-access-requests"
+    "package": 336,
+    "name": "Governance Privacy Risk Register",
+    "table": "focus_zone_retention_governance_privacy_risks",
+    "url": "/my-focus-zone-retention-governance-privacy-risks",
+    "route_prefix": "governance-privacy-risks"
   },
   {
-    "package": 327,
-    "name": "Governance Data Correction Requests",
-    "table": "focus_zone_retention_governance_data_corrections",
-    "url": "/my-focus-zone-retention-governance-data-corrections",
-    "route_prefix": "governance-data-corrections"
+    "package": 337,
+    "name": "Governance Privacy Controls",
+    "table": "focus_zone_retention_governance_privacy_controls",
+    "url": "/my-focus-zone-retention-governance-privacy-controls",
+    "route_prefix": "governance-privacy-controls"
   },
   {
-    "package": 328,
-    "name": "Governance Data Portability Requests",
-    "table": "focus_zone_retention_governance_data_portability",
-    "url": "/my-focus-zone-retention-governance-data-portability",
-    "route_prefix": "governance-data-portability"
+    "package": 338,
+    "name": "Governance Privacy Review Schedule",
+    "table": "focus_zone_retention_governance_privacy_review_schedules",
+    "url": "/my-focus-zone-retention-governance-privacy-review-schedules",
+    "route_prefix": "governance-privacy-review-schedules"
   },
   {
-    "package": 329,
-    "name": "Governance Erasure Requests",
-    "table": "focus_zone_retention_governance_erasure_requests",
-    "url": "/my-focus-zone-retention-governance-erasure-requests",
-    "route_prefix": "governance-erasure-requests"
+    "package": 339,
+    "name": "Governance Privacy Review Findings",
+    "table": "focus_zone_retention_governance_privacy_review_findings",
+    "url": "/my-focus-zone-retention-governance-privacy-review-findings",
+    "route_prefix": "governance-privacy-review-findings"
   },
   {
-    "package": 330,
-    "name": "Governance Restriction Requests",
-    "table": "focus_zone_retention_governance_restriction_requests",
-    "url": "/my-focus-zone-retention-governance-restriction-requests",
-    "route_prefix": "governance-restriction-requests"
+    "package": 340,
+    "name": "Governance Privacy Remediation Plans",
+    "table": "focus_zone_retention_governance_privacy_remediation_plans",
+    "url": "/my-focus-zone-retention-governance-privacy-remediation-plans",
+    "route_prefix": "governance-privacy-remediation-plans"
   },
   {
-    "package": 331,
-    "name": "Governance Objection Requests",
-    "table": "focus_zone_retention_governance_objection_requests",
-    "url": "/my-focus-zone-retention-governance-objection-requests",
-    "route_prefix": "governance-objection-requests"
+    "package": 341,
+    "name": "Governance Privacy Training Records",
+    "table": "focus_zone_retention_governance_privacy_training_records",
+    "url": "/my-focus-zone-retention-governance-privacy-training-records",
+    "route_prefix": "governance-privacy-training-records"
   },
   {
-    "package": 332,
-    "name": "Governance Disclosure Logs",
-    "table": "focus_zone_retention_governance_disclosure_logs",
-    "url": "/my-focus-zone-retention-governance-disclosure-logs",
-    "route_prefix": "governance-disclosure-logs"
+    "package": 342,
+    "name": "Governance Privacy Incident Reviews",
+    "table": "focus_zone_retention_governance_privacy_incident_reviews",
+    "url": "/my-focus-zone-retention-governance-privacy-incident-reviews",
+    "route_prefix": "governance-privacy-incident-reviews"
   },
   {
-    "package": 333,
-    "name": "Governance Data Transfer Assessments",
-    "table": "focus_zone_retention_governance_transfer_assessments",
-    "url": "/my-focus-zone-retention-governance-transfer-assessments",
-    "route_prefix": "governance-transfer-assessments"
+    "package": 343,
+    "name": "Governance Privacy Metrics",
+    "table": "focus_zone_retention_governance_privacy_metrics",
+    "url": "/my-focus-zone-retention-governance-privacy-metrics",
+    "route_prefix": "governance-privacy-metrics"
   },
   {
-    "package": 334,
-    "name": "Governance Data Processing Agreements",
-    "table": "focus_zone_retention_governance_processing_agreements",
-    "url": "/my-focus-zone-retention-governance-processing-agreements",
-    "route_prefix": "governance-processing-agreements"
+    "package": 344,
+    "name": "Governance Privacy Approval Register",
+    "table": "focus_zone_retention_governance_privacy_approvals",
+    "url": "/my-focus-zone-retention-governance-privacy-approvals",
+    "route_prefix": "governance-privacy-approvals"
   },
   {
-    "package": 335,
-    "name": "Governance Privacy Impact Assessments",
-    "table": "focus_zone_retention_governance_privacy_impact_assessments",
-    "url": "/my-focus-zone-retention-governance-privacy-impact-assessments",
-    "route_prefix": "governance-privacy-impact-assessments"
+    "package": 345,
+    "name": "Governance Privacy Assurance Reports",
+    "table": "focus_zone_retention_governance_privacy_assurance_reports",
+    "url": "/my-focus-zone-retention-governance-privacy-assurance-reports",
+    "route_prefix": "governance-privacy-assurance-reports"
   }
 ]
