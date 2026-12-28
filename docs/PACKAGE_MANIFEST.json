@@ -1,72 +1,72 @@
 [
   {
-    "package": 306,
-    "name": "Governance Policy Exceptions",
-    "table": "focus_zone_retention_governance_policy_exceptions",
-    "url": "/my-focus-zone-retention-governance-policy-exceptions",
-    "route_prefix": "governance-policy-exceptions"
+    "package": 316,
+    "name": "Governance Data Classification Register",
+    "table": "focus_zone_retention_governance_data_classifications",
+    "url": "/my-focus-zone-retention-governance-data-classifications",
+    "route_prefix": "governance-data-classifications"
   },
   {
-    "package": 307,
-    "name": "Governance Waiver Requests",
-    "table": "focus_zone_retention_governance_waiver_requests",
-    "url": "/my-focus-zone-retention-governance-waiver-requests",
-    "route_prefix": "governance-waiver-requests"
+    "package": 317,
+    "name": "Governance Data Inventory",
+    "table": "focus_zone_retention_governance_data_inventory",
+    "url": "/my-focus-zone-retention-governance-data-inventory",
+    "route_prefix": "governance-data-inventory"
   },
   {
-    "package": 308,
-    "name": "Governance Control Tests",
-    "table": "focus_zone_retention_governance_control_tests",
-    "url": "/my-focus-zone-retention-governance-control-tests",
-    "route_prefix": "governance-control-tests"
+    "package": 318,
+    "name": "Governance Processing Register",
+    "table": "focus_zone_retention_governance_processing_register",
+    "url": "/my-focus-zone-retention-governance-processing-register",
+    "route_prefix": "governance-processing-register"
   },
   {
-    "package": 309,
-    "name": "Governance Control Evidence",
-    "table": "focus_zone_retention_governance_control_evidence",
-    "url": "/my-focus-zone-retention-governance-control-evidence",
-    "route_prefix": "governance-control-evidence"
+    "package": 319,
+    "name": "Governance Privacy Requests",
+    "table": "focus_zone_retention_governance_privacy_requests",
+    "url": "/my-focus-zone-retention-governance-privacy-requests",
+    "route_prefix": "governance-privacy-requests"
   },
   {
-    "package": 310,
-    "name": "Governance Vendor Reviews",
-    "table": "focus_zone_retention_governance_vendor_reviews",
-    "url": "/my-focus-zone-retention-governance-vendor-reviews",
-    "route_prefix": "governance-vendor-reviews"
+    "package": 320,
+    "name": "Governance Consent Records",
+    "table": "focus_zone_retention_governance_consent_records",
+    "url": "/my-focus-zone-retention-governance-consent-records",
+    "route_prefix": "governance-consent-records"
   },
   {
-    "package": 311,
-    "name": "Governance Access Reviews",
-    "table": "focus_zone_retention_governance_access_reviews",
-    "url": "/my-focus-zone-retention-governance-access-reviews",
-    "route_prefix": "governance-access-reviews"
+    "package": 321,
+    "name": "Governance Data Sharing Register",
+    "table": "focus_zone_retention_governance_data_sharing",
+    "url": "/my-focus-zone-retention-governance-data-sharing",
+    "route_prefix": "governance-data-sharing"
   },
   {
-    "package": 312,
-    "name": "Governance Retention Schedules",
-    "table": "focus_zone_retention_governance_retention_schedules",
-    "url": "/my-focus-zone-retention-governance-retention-schedules",
-    "route_prefix": "governance-retention-schedules"
+    "package": 322,
+    "name": "Governance Data Breach Register",
+    "table": "focus_zone_retention_governance_data_breaches",
+    "url": "/my-focus-zone-retention-governance-data-breaches",
+    "route_prefix": "governance-data-breaches"
   },
   {
-    "package": 313,
-    "name": "Governance Deletion Approvals",
-    "table": "focus_zone_retention_governance_deletion_approvals",
-    "url": "/my-focus-zone-retention-governance-deletion-approvals",
-    "route_prefix": "governance-deletion-approvals"
+    "package": 323,
+    "name": "Governance Data Subject Requests",
+    "table": "focus_zone_retention_governance_subject_requests",
+    "url": "/my-focus-zone-retention-governance-subject-requests",
+    "route_prefix": "governance-subject-requests"
   },
   {
-    "package": 314,
-    "name": "Governance Legal Holds",
-    "table": "focus_zone_retention_governance_legal_holds",
-    "url": "/my-focus-zone-retention-governance-legal-holds",
-    "route_prefix": "governance-legal-holds"
+    "package": 324,
+    "name": "Governance Disposal Certificates",
+    "table": "focus_zone_retention_governance_disposal_certificates",
+    "url": "/my-focus-zone-retention-governance-disposal-certificates",
+    "route_prefix": "governance-disposal-certificates"
   },
   {
-    "package": 315,
-    "name": "Governance Policy Attestations",
-    "table": "focus_zone_retention_governance_policy_attestations",
-    "url": "/my-focus-zone-retention-governance-policy-attestations",
-    "route_prefix": "governance-policy-attestations"
+    "package": 325,
+    "name": "Governance Data Quality Reviews",
+    "table": "focus_zone_retention_governance_data_quality_reviews",
+    "url": "/my-focus-zone-retention-governance-data-quality-reviews",
+    "route_prefix": "governance-data-quality-reviews"
   }
 ]
