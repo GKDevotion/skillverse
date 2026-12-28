@@ -1,0 +1,8 @@
+Add an evidence upload form beside each action in the action-items page:
+<form method="POST" enctype="multipart/form-data" action="{{ route('focus-zone-retention-action-evidence.store', $action) }}">
+    @csrf
+    <input type="file" name="evidence" accept=".pdf,.jpg,.jpeg,.png" required>
+    <button type="submit">Upload evidence</button>
+</form>
+List evidence records for the action by querying RetentionActionEvidence with both action_id and user_id; link downloads to the named download route.
+The controller endpoints are ready; this usage note avoids exposing private file paths.
