@@ -200,3 +200,6 @@ require base_path('Modules/FocusZoneRetentionMilestoneClosureReadiness/Routes/we
 require base_path('Modules/FocusZoneRetentionMilestoneClosureApprovals/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneClosureExceptions/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneClosureAudit/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneReopenRequests/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneClosureLessons/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneClosureOutcomes/Routes/web.php');
