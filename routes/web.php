@@ -188,3 +188,6 @@ require base_path('Modules/FocusZoneRetentionMilestoneInsights/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneDecisions/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneAcknowledgements/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneGovernance/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneAssignments/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneMeetingNotes/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneClosureDashboard/Routes/web.php');
