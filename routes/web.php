@@ -212,3 +212,6 @@ require base_path('Modules/FocusZoneRetentionClosureFollowupOverview/Routes/web.
 require base_path('Modules/FocusZoneRetentionPostClosureReviews/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionSustainmentActions/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionSustainmentOverview/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionSustainmentCheckpoints/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionSustainmentIssues/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionSustainmentHealth/Routes/web.php');
