@@ -1,0 +1,51 @@
+BATCH 106 – PACKAGES P386–P395
+
+P386 – Privacy Request Trend Analysis
+  Table: privacy_request_trend_analyses
+  URL: /privacy-request-trend-analyses
+  Route include: routes/modules/privacy-request-trend-analyses.php
+
+P387 – Privacy Request Capacity Plans
+  Table: privacy_request_capacity_plans
+  URL: /privacy-request-capacity-plans
+  Route include: routes/modules/privacy-request-capacity-plans.php
+
+P388 – Privacy Request Operational Handoffs
+  Table: privacy_request_operational_handoffs
+  URL: /privacy-request-operational-handoffs
+  Route include: routes/modules/privacy-request-operational-handoffs.php
+
+P389 – Privacy Request Archive Reviews
+  Table: privacy_request_archive_reviews
+  URL: /privacy-request-archive-reviews
+  Route include: routes/modules/privacy-request-archive-reviews.php
+
+P390 – Privacy Request Duplicate Reviews
+  Table: privacy_request_duplicate_reviews
+  URL: /privacy-request-duplicate-reviews
+  Route include: routes/modules/privacy-request-duplicate-reviews.php
+
+P391 – Privacy Request Policy Mapping Reviews
+  Table: privacy_request_policy_mapping_reviews
+  URL: /privacy-request-policy-mapping-reviews
+  Route include: routes/modules/privacy-request-policy-mapping-reviews.php
+
+P392 – Privacy Request Regulator Response Records
+  Table: privacy_request_regulator_response_records
+  URL: /privacy-request-regulator-response-records
+  Route include: routes/modules/privacy-request-regulator-response-records.php
+
+P393 – Privacy Request Export Verification Records
+  Table: privacy_request_export_verification_records
+  URL: /privacy-request-export-verification-records
+  Route include: routes/modules/privacy-request-export-verification-records.php
+
+P394 – Privacy Request Closure Evidence Reviews
+  Table: privacy_request_closure_evidence_reviews
+  URL: /privacy-request-closure-evidence-reviews
+  Route include: routes/modules/privacy-request-closure-evidence-reviews.php
+
+P395 – Privacy Request Operational Insights
+  Table: privacy_request_operational_insights
+  URL: /privacy-request-operational-insights
+  Route include: routes/modules/privacy-request-operational-insights.php
