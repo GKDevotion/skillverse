@@ -182,3 +182,6 @@ require base_path('Modules/FocusZoneRetentionMilestoneReminders/Routes/web.php')
 require base_path('Modules/FocusZoneRetentionMilestoneEvidence/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestoneReviews/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionMilestonePortfolio/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneRisks/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneChanges/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionMilestoneInsights/Routes/web.php');
