@@ -259,3 +259,13 @@ require base_path('Modules/FocusZoneRetentionGovernanceReviewCalendar/Routes/web
 require base_path('Modules/FocusZoneRetentionGovernanceIssueEscalations/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceDecisionRegister/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceAssuranceReports/Routes/web.php');
+require base_path('routes/modules/governance-policy-exceptions.php');
+require base_path('routes/modules/governance-waiver-requests.php');
+require base_path('routes/modules/governance-control-tests.php');
+require base_path('routes/modules/governance-control-evidence.php');
+require base_path('routes/modules/governance-vendor-reviews.php');
+require base_path('routes/modules/governance-access-reviews.php');
+require base_path('routes/modules/governance-retention-schedules.php');
+require base_path('routes/modules/governance-deletion-approvals.php');
+require base_path('routes/modules/governance-legal-holds.php');
+require base_path('routes/modules/governance-policy-attestations.php');

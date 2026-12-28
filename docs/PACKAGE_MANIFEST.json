@@ -1,0 +1,72 @@
+[
+  {
+    "package": 306,
+    "name": "Governance Policy Exceptions",
+    "table": "focus_zone_retention_governance_policy_exceptions",
+    "url": "/my-focus-zone-retention-governance-policy-exceptions",
+    "route_prefix": "governance-policy-exceptions"
+  },
+  {
+    "package": 307,
+    "name": "Governance Waiver Requests",
+    "table": "focus_zone_retention_governance_waiver_requests",
+    "url": "/my-focus-zone-retention-governance-waiver-requests",
+    "route_prefix": "governance-waiver-requests"
+  },
+  {
+    "package": 308,
+    "name": "Governance Control Tests",
+    "table": "focus_zone_retention_governance_control_tests",
+    "url": "/my-focus-zone-retention-governance-control-tests",
+    "route_prefix": "governance-control-tests"
+  },
+  {
+    "package": 309,
+    "name": "Governance Control Evidence",
+    "table": "focus_zone_retention_governance_control_evidence",
+    "url": "/my-focus-zone-retention-governance-control-evidence",
+    "route_prefix": "governance-control-evidence"
+  },
+  {
+    "package": 310,
+    "name": "Governance Vendor Reviews",
+    "table": "focus_zone_retention_governance_vendor_reviews",
+    "url": "/my-focus-zone-retention-governance-vendor-reviews",
+    "route_prefix": "governance-vendor-reviews"
+  },
+  {
+    "package": 311,
+    "name": "Governance Access Reviews",
+    "table": "focus_zone_retention_governance_access_reviews",
+    "url": "/my-focus-zone-retention-governance-access-reviews",
+    "route_prefix": "governance-access-reviews"
+  },
+  {
+    "package": 312,
+    "name": "Governance Retention Schedules",
+    "table": "focus_zone_retention_governance_retention_schedules",
+    "url": "/my-focus-zone-retention-governance-retention-schedules",
+    "route_prefix": "governance-retention-schedules"
+  },
+  {
+    "package": 313,
+    "name": "Governance Deletion Approvals",
+    "table": "focus_zone_retention_governance_deletion_approvals",
+    "url": "/my-focus-zone-retention-governance-deletion-approvals",
+    "route_prefix": "governance-deletion-approvals"
+  },
+  {
+    "package": 314,
+    "name": "Governance Legal Holds",
+    "table": "focus_zone_retention_governance_legal_holds",
+    "url": "/my-focus-zone-retention-governance-legal-holds",
+    "route_prefix": "governance-legal-holds"
+  },
+  {
+    "package": 315,
+    "name": "Governance Policy Attestations",
+    "table": "focus_zone_retention_governance_policy_attestations",
+    "url": "/my-focus-zone-retention-governance-policy-attestations",
+    "route_prefix": "governance-policy-attestations"
+  }
+]

@@ -1,0 +1,65 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\GovernanceControlTests;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class GovernanceControlTestsController extends Controller
+{
+    public function index()
+    {
+        $records = GovernanceControlTests::where('user_id', auth()->id())->latest()->paginate(15);
+        return view('modules.governance-control-tests.index', compact('records'));
+    }
+
+    public function create()
+    {
+        return view('modules.governance-control-tests.form', ['record' => new GovernanceControlTests()]);
+    }
+
+    public function store(Request $request)
+    {
+        GovernanceControlTests::create($this->validated($request) + ['user_id' => auth()->id()]);
+        return redirect()->route('governance-control-tests.index')->with('success', 'Control test created successfully.');
+    }
+
+    public function edit(GovernanceControlTests $record)
+    {
+        $this->authorizeOwner($record);
+        return view('modules.governance-control-tests.form', compact('record'));
+    }
+
+    public function update(Request $request, GovernanceControlTests $record)
+    {
+        $this->authorizeOwner($record);
+        $record->update($this->validated($request));
+        return redirect()->route('governance-control-tests.index')->with('success', 'Control test updated successfully.');
+    }
+
+    public function destroy(GovernanceControlTests $record)
+    {
+        $this->authorizeOwner($record);
+        $record->delete();
+        return redirect()->route('governance-control-tests.index')->with('success', 'Control test deleted successfully.');
+    }
+
+    private function authorizeOwner(GovernanceControlTests $record): void
+    {
+        abort_unless((int) $record->user_id === (int) auth()->id(), 403);
+    }
+
+    private function validated(Request $request): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:180'],
+            'reference_code' => ['nullable', 'string', 'max:80'],
+            'status' => ['required', 'in:draft,in_review,approved,rejected,closed'],
+            'owner_name' => ['nullable', 'string', 'max:120'],
+            'due_date' => ['nullable', 'date'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'resolution' => ['nullable', 'string', 'max:5000'],
+        ]);
+    }
+}
