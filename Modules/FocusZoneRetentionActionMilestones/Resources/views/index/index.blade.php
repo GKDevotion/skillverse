@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Action Milestones</title><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>
+<body class="bg-light"><main class="container py-4"><h1 class="h3 mb-3">Retention Action Milestones</h1>
+@if(session('success'))<div class="alert alert-success">{{ session('success') }}</div>@endif
+@if($errors->any())<div class="alert alert-danger"><ul class="mb-0">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+<div class="card mb-4"><div class="card-body"><form method="POST" action="{{ route('focus-zone.retention-action-milestones.store') }}">@csrf
+<div class="row g-3"><div class="col-md-4"><label class="form-label">Action</label><select name="action_id" class="form-select" required><option value="">Select action</option>@foreach($actions as $action)<option value="{{ $action->id }}">{{ $action->action_title }}</option>@endforeach</select></div>
+<div class="col-md-4"><label class="form-label">Milestone</label><input name="milestone_title" class="form-control" maxlength="180" required></div>
+<div class="col-md-2"><label class="form-label">Due date</label><input type="date" name="due_on" class="form-control"></div>
+<div class="col-md-2"><label class="form-label">Details</label><input name="details" class="form-control"></div></div><button class="btn btn-primary mt-3">Add milestone</button></form></div></div>
+<div class="card"><div class="table-responsive"><table class="table table-striped mb-0"><thead><tr><th>Milestone</th><th>Action ID</th><th>Due</th><th>Status</th><th>Update</th></tr></thead><tbody>
+@forelse($items as $item)<tr><td>{{ $item->milestone_title }}</td><td>{{ $item->action_id }}</td><td>{{ optional($item->due_on)->format('d M Y') }}</td><td>{{ ucfirst($item->status) }}</td><td><form method="POST" action="{{ route('focus-zone.retention-action-milestones.update', $item) }}">@csrf @method('PATCH')<div class="input-group input-group-sm"><select name="status" class="form-select"><option value="pending" @selected($item->status==='pending')>Pending</option><option value="completed" @selected($item->status==='completed')>Completed</option><option value="cancelled" @selected($item->status==='cancelled')>Cancelled</option></select><button class="btn btn-outline-primary">Save</button></div></form></td></tr>@empty<tr><td colspan="5" class="text-center text-muted">No milestones recorded.</td></tr>@endforelse
+</tbody></table></div><div class="p-3">{{ $items->links() }}</div></div></main></body></html>
