@@ -233,3 +233,6 @@ require base_path('Modules/FocusZoneRetentionGovernanceDashboard/Routes/web.php'
 require base_path('Modules/FocusZoneRetentionGovernanceRisks/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceControls/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionGovernanceHealthDashboard/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceReviewSchedule/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceReviewFindings/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionGovernanceReviewDashboard/Routes/web.php');
