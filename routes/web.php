@@ -369,3 +369,13 @@ require base_path('routes/modules/privacy-request-delivery-confirmation-records.
 require base_path('routes/modules/privacy-request-post-delivery-followups.php');
 require base_path('routes/modules/privacy-request-reopen-eligibility-reviews.php');
 require base_path('routes/modules/privacy-request-case-transfer-records.php');
+require base_path('routes/modules/privacy-request-data-source-registers.php');
+require base_path('routes/modules/privacy-request-search-coverage-reviews.php');
+require base_path('routes/modules/privacy-request-data-matching-records.php');
+require base_path('routes/modules/privacy-request-exemption-assessment-records.php');
+require base_path('routes/modules/privacy-request-partial-response-reviews.php');
+require base_path('routes/modules/privacy-request-quality-assurance-samples.php');
+require base_path('routes/modules/privacy-request-response-pack-registers.php');
+require base_path('routes/modules/privacy-request-secure-access-reviews.php');
+require base_path('routes/modules/privacy-request-retention-compliance-checks.php');
+require base_path('routes/modules/privacy-request-completion-certification-records.php');
