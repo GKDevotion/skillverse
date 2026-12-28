@@ -218,3 +218,6 @@ require base_path('Modules/FocusZoneRetentionSustainmentHealth/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionSustainmentEvidence/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionSustainmentReviews/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionSustainmentInsights/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionOutcomeMeasures/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionImprovementOpportunities/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionContinuousImprovementInsights/Routes/web.php');
