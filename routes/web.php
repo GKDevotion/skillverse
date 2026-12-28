@@ -170,3 +170,6 @@ require base_path('Modules/FocusZoneRetentionActionDashboard/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionActionReminders/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionActionNotes/Routes/web.php');
 require base_path('Modules/FocusZoneRetentionActionCloseout/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionActionEscalations/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionActionChecklists/Routes/web.php');
+require base_path('Modules/FocusZoneRetentionActionHealth/Routes/web.php');
