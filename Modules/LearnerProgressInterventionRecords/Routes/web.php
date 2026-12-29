@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['web', 'auth'])
     ->prefix('learner-progress-intervention-records')
-    ->name('sv.p490.')
+    ->name('sv.p532.')
     ->group(function () {
         Route::get('/', [LearnerProgressInterventionRecordController::class, 'index'])->name('index');
         Route::get('/create', [LearnerProgressInterventionRecordController::class, 'create'])->name('create');

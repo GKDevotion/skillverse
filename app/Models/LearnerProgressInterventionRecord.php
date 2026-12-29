@@ -12,10 +12,17 @@ class LearnerProgressInterventionRecord extends Model
     protected $table = 'learner_progress_intervention_records';
 
     protected $fillable = [
-        'user_id', 'title', 'reference_code', 'status', 'due_date', 'notes',
+        'user_id',
+        'title',
+        'reference_code',
+        'status',
+        'due_date',
+        'notes',
     ];
 
-    protected $casts = ['due_date' => 'date'];
+    protected $casts = [
+        'due_date' => 'date',
+    ];
 
     public function scopeOwnedBy($query, int $userId)
     {

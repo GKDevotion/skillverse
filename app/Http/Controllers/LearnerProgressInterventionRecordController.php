@@ -10,12 +10,13 @@ class LearnerProgressInterventionRecordController extends Controller
     public function index()
     {
         $records = LearnerProgressInterventionRecord::ownedBy(auth()->id())->latest()->paginate(15);
-        return view('skillverse.learner_progress_intervention_records.index', compact('records'));
+
+        return view('modules.learner_progress_intervention_records.index', compact('records'));
     }
 
     public function create()
     {
-        return view('skillverse.learner_progress_intervention_records.create');
+        return view('modules.learner_progress_intervention_records.create');
     }
 
     public function store(Request $request)
@@ -30,13 +31,15 @@ class LearnerProgressInterventionRecordController extends Controller
 
         LearnerProgressInterventionRecord::create($data + ['user_id' => $request->user()->id]);
 
-        return redirect()->route('sv.p490.index')->with('success', 'Record created successfully.');
+        return redirect()->route('sv.p532.index')
+            ->with('success', 'Record created successfully.');
     }
 
     public function edit(LearnerProgressInterventionRecord $record)
     {
         abort_unless($record->user_id === auth()->id(), 403);
-        return view('skillverse.learner_progress_intervention_records.edit', compact('record'));
+
+        return view('modules.learner_progress_intervention_records.edit', compact('record'));
     }
 
     public function update(Request $request, LearnerProgressInterventionRecord $record)
@@ -53,14 +56,17 @@ class LearnerProgressInterventionRecordController extends Controller
 
         $record->update($data);
 
-        return redirect()->route('sv.p490.index')->with('success', 'Record updated successfully.');
+        return redirect()->route('sv.p532.index')
+            ->with('success', 'Record updated successfully.');
     }
 
     public function destroy(LearnerProgressInterventionRecord $record)
     {
         abort_unless($record->user_id === auth()->id(), 403);
+
         $record->delete();
 
-        return redirect()->route('sv.p490.index')->with('success', 'Record deleted successfully.');
+        return redirect()->route('sv.p532.index')
+            ->with('success', 'Record deleted successfully.');
     }
 }
