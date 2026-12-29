@@ -759,3 +759,13 @@ require base_path('Modules/LearningActivityKnowledgeReinforcementReviews/Routes/
 require base_path('Modules/CourseLearningOutcomeEvidenceAssessments/Routes/web.php');
 require base_path('Modules/LearnerPracticeFeedbackImplementationReviews/Routes/web.php');
 require base_path('Modules/LearningSessionSkillApplicationReadinessAssessments/Routes/web.php');
+require base_path('Modules/LearnerAdvancedConceptIntegrationReviews/Routes/web.php');
+require base_path('Modules/CourseInstructionalSequenceCoherenceAssessments/Routes/web.php');
+require base_path('Modules/LearningResourceCriticalThinkingDevelopmentReviews/Routes/web.php');
+require base_path('Modules/LearnerCollaborativeKnowledgeConstructionAssessments/Routes/web.php');
+require base_path('Modules/CourseModuleAppliedLearningTransferReviews/Routes/web.php');
+require base_path('Modules/LearnerIndependentLearningAdaptabilityAssessments/Routes/web.php');
+require base_path('Modules/LearningActivityReflectivePracticeQualityReviews/Routes/web.php');
+require base_path('Modules/CourseLearningOutcomeDemonstrationReviews/Routes/web.php');
+require base_path('Modules/LearnerPracticeSkillImprovementEvidenceAssessments/Routes/web.php');
+require base_path('Modules/LearningSessionKnowledgeApplicationEffectivenessReviews/Routes/web.php');
