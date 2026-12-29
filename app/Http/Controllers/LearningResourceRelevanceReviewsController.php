@@ -1,78 +1,59 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\LearningResourceRelevanceReviews;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class LearningResourceRelevanceReviewsController extends Controller
 {
-    public function index()
+    public function index(Request $request): View
     {
-        $records = LearningResourceRelevanceReviews::query()
-            ->where('user_id', Auth::id())
-            ->latest()
-            ->paginate(15);
-
+        $records = LearningResourceRelevanceReviews::where('user_id', $request->user()->id)->latest()->paginate(15)->withQueryString();
         return view('modules.learning_resource_relevance_reviews.index', compact('records'));
     }
-
-    public function create()
+    public function create(): View
     {
-        return view('modules.learning_resource_relevance_reviews.create');
+        return view('modules.learning_resource_relevance_reviews.form', ['record' => new LearningResourceRelevanceReviews()]);
     }
-
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        $data = $this->validated($request);
-        $data['user_id'] = Auth::id();
-        LearningResourceRelevanceReviews::create($data);
-
-        return redirect()->route('sv.p544.index')->with('success', 'Record created successfully.');
+        $data = $request->validate([
+            'title' => ['required','string','max:180'],
+            'reference' => ['nullable','string','max:100'],
+            'status' => ['required','in:pending,in_progress,completed,on_hold'],
+            'due_date' => ['nullable','date'],
+            'notes' => ['nullable','string','max:10000'],
+        ]);
+        $request->user()->learning_resource_relevance_reviews()->create($data);
+        return redirect()->route('sv.p618.index')->with('success','Record created successfully.');
     }
-
-    public function show(LearningResourceRelevanceReviews $record)
+    public function show(Request $request, LearningResourceRelevanceReviews $record): View
     {
-        $this->authorizeOwner($record);
+        abort_unless($record->user_id === $request->user()->id, 403);
         return view('modules.learning_resource_relevance_reviews.show', compact('record'));
     }
-
-    public function edit(LearningResourceRelevanceReviews $record)
+    public function edit(Request $request, LearningResourceRelevanceReviews $record): View
     {
-        $this->authorizeOwner($record);
-        return view('modules.learning_resource_relevance_reviews.edit', compact('record'));
+        abort_unless($record->user_id === $request->user()->id, 403);
+        return view('modules.learning_resource_relevance_reviews.form', compact('record'));
     }
-
-    public function update(Request $request, LearningResourceRelevanceReviews $record)
+    public function update(Request $request, LearningResourceRelevanceReviews $record): RedirectResponse
     {
-        $this->authorizeOwner($record);
-        $record->update($this->validated($request));
-
-        return redirect()->route('sv.p544.index')->with('success', 'Record updated successfully.');
+        abort_unless($record->user_id === $request->user()->id, 403);
+        $record->update($request->validate([
+            'title' => ['required','string','max:180'],
+            'reference' => ['nullable','string','max:100'],
+            'status' => ['required','in:pending,in_progress,completed,on_hold'],
+            'due_date' => ['nullable','date'],
+            'notes' => ['nullable','string','max:10000'],
+        ]));
+        return redirect()->route('sv.p618.index')->with('success','Record updated successfully.');
     }
-
-    public function destroy(LearningResourceRelevanceReviews $record)
+    public function destroy(Request $request, LearningResourceRelevanceReviews $record): RedirectResponse
     {
-        $this->authorizeOwner($record);
+        abort_unless($record->user_id === $request->user()->id, 403);
         $record->delete();
-
-        return redirect()->route('sv.p544.index')->with('success', 'Record deleted successfully.');
-    }
-
-    private function authorizeOwner(LearningResourceRelevanceReviews $record): void
-    {
-        abort_unless($record->user_id === Auth::id(), 403);
-    }
-
-    private function validated(Request $request): array
-    {
-        return $request->validate([
-            'title' => ['required', 'string', 'max:180'],
-            'reference' => ['nullable', 'string', 'max:100'],
-            'status' => ['required', 'in:draft,in_progress,completed,on_hold'],
-            'due_date' => ['nullable', 'date'],
-            'notes' => ['nullable', 'string', 'max:5000'],
-        ]);
+        return redirect()->route('sv.p618.index')->with('success','Record deleted successfully.');
     }
 }
