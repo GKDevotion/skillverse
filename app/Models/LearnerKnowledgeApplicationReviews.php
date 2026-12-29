@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LearnerKnowledgeApplicationReviews extends Model
 {
@@ -15,17 +16,19 @@ class LearnerKnowledgeApplicationReviews extends Model
     protected $fillable = [
         'user_id',
         'title',
-        'reference',
+        'reference_code',
         'status',
-        'due_date',
+        'reviewed_on',
+        'due_on',
         'notes',
     ];
 
     protected $casts = [
-        'due_date' => 'date',
+        'reviewed_on' => 'date',
+        'due_on' => 'date',
     ];
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
