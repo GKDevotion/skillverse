@@ -10,8 +10,19 @@ class LearnerSupportFollowUpRecord extends Model
     use SoftDeletes;
 
     protected $table = 'learner_support_follow_up_records';
-    protected $fillable = ['user_id', 'title', 'reference_code', 'status', 'due_date', 'notes'];
-    protected $casts = ['due_date' => 'date'];
+
+    protected $fillable = [
+        'user_id',
+        'title',
+        'reference_code',
+        'status',
+        'due_date',
+        'notes',
+    ];
+
+    protected $casts = [
+        'due_date' => 'date',
+    ];
 
     public function scopeOwnedBy($query, int $userId)
     {
