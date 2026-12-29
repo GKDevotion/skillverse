@@ -389,3 +389,13 @@ require base_path('routes/modules/privacy-request-exception-closure-reviews.php'
 require base_path('routes/modules/privacy-request-delivery-channel-assessments.php');
 require base_path('routes/modules/privacy-request-audit-trail-reviews.php');
 require base_path('routes/modules/privacy-request-service-outcome-reviews.php');
+require base_path('routes/modules/editorial_review_queue.php');
+require base_path('routes/modules/content_metadata_quality_checks.php');
+require base_path('routes/modules/learning_content_accessibility_reviews.php');
+require base_path('routes/modules/content_localization_requests.php');
+require base_path('routes/modules/learning_media_rights_records.php');
+require base_path('routes/modules/learning_resource_attribution_records.php');
+require base_path('routes/modules/content_expiry_reviews.php');
+require base_path('routes/modules/learning_content_correction_requests.php');
+require base_path('routes/modules/learner_content_feedback_reviews.php');
+require base_path('routes/modules/content_publishing_release_checks.php');
