@@ -559,3 +559,13 @@ require base_path('Modules/LearningResourceEngagementAssessments/Routes/web.php'
 require base_path('Modules/CourseLessonQualityReviews/Routes/web.php');
 require base_path('Modules/LearnerSkillApplicationAssessments/Routes/web.php');
 require base_path('Modules/LearningSessionQualityReviews/Routes/web.php');
+require base_path('Modules/LearnerLearningTransferAssessments/Routes/web.php');
+require base_path('Modules/CourseContentConsistencyReviews/Routes/web.php');
+require base_path('Modules/LearningResourceEffectivenessAssessments/Routes/web.php');
+require base_path('Modules/LearnerPracticeReadinessReviews/Routes/web.php');
+require base_path('Modules/CourseLearningExperienceAssessments/Routes/web.php');
+require base_path('Modules/LearnerKnowledgeTransferReviews/Routes/web.php');
+require base_path('Modules/LearningActivityQualityAssessments/Routes/web.php');
+require base_path('Modules/CourseResourceAlignmentReviews/Routes/web.php');
+require base_path('Modules/LearnerStudyProgressAssessments/Routes/web.php');
+require base_path('Modules/LearningSessionEngagementReviews/Routes/web.php');
