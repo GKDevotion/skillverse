@@ -709,3 +709,13 @@ require base_path('Modules/LearningActivityPracticeOutcomeAssessments/Routes/web
 require base_path('Modules/CourseLearningMilestoneCompletionReviews/Routes/web.php');
 require base_path('Modules/LearnerStudyMethodEffectivenessReviews/Routes/web.php');
 require base_path('Modules/LearningSessionPracticalKnowledgeReviews/Routes/web.php');
+require base_path('Modules/LearnerConceptUnderstandingConfidenceReviews/Routes/web.php');
+require base_path('Modules/CourseLearningSequenceEffectivenessAssessments/Routes/web.php');
+require base_path('Modules/LearningResourceKnowledgeApplicationReviews/Routes/web.php');
+require base_path('Modules/LearnerGroupLearningEngagementAssessments/Routes/web.php');
+require base_path('Modules/CourseModuleSkillPracticeReadinessReviews/Routes/web.php');
+require base_path('Modules/LearnerPersonalLearningGoalAchievementReviews/Routes/web.php');
+require base_path('Modules/LearningActivityConceptMasteryAssessments/Routes/web.php');
+require base_path('Modules/CourseLearningPathwayProgressReviews/Routes/web.php');
+require base_path('Modules/LearnerKnowledgePracticeConsistencyReviews/Routes/web.php');
+require base_path('Modules/LearningSessionLearnerApplicationConfidenceAssessments/Routes/web.php');
