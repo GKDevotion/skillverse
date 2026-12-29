@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (Schema::hasTable('course_curriculum_change_requests')) {
+            return;
+        }
+
+        Schema::create('course_curriculum_change_requests', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('user_id');
+            $table->string('title', 180);
+            $table->string('reference_code', 80)->nullable();
+            $table->string('status', 40)->default('open');
+            $table->date('due_date')->nullable();
+            $table->text('notes')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+            $table->index('user_id', 'sv450_user_idx');
+            $table->index(['user_id', 'status'], 'sv450_status_idx');
+            $table->index('due_date', 'sv450_due_idx');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('course_curriculum_change_requests');
+    }
+};
