@@ -1,12 +1,20 @@
 @extends('layouts.app')
+
 @section('content')
 <div class="container py-4">
-    <div class="d-flex justify-content-between mb-3"><h3>Learner Knowledge Transfer Application Reviews</h3><a class="btn btn-outline-secondary" href="{{ route('sv.p721.index') }}">Back</a></div>
-    <div class="card"><div class="card-body"><h5>{{ $record->title }}</h5>
-    <p><strong>Reference:</strong> {{ $record->reference_code ?: '—' }}</p>
-    <p><strong>Status:</strong> {{ str_replace('_', ' ', $record->status) }}</p>
-    <p><strong>Review date:</strong> {{ $record->review_date?->format('d M Y') ?: '—' }}</p>
-    <p><strong>Notes:</strong><br>{{ $record->notes ?: '—' }}</p>
-    <a class="btn btn-primary" href="{{ route('sv.p721.edit', $record) }}">Edit</a></div></div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Learner Knowledge Transfer Application Reviews</h1>
+        <a href="{{ route('learner-knowledge-transfer-application-reviews.index') }}" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+    <div class="card"><div class="card-body">
+        <h2 class="h5">{{ $record->title }}</h2>
+        <p class="text-muted">{{ $record->description ?: 'No description provided.' }}</p>
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Status</dt><dd class="col-sm-9">{{ ucfirst($record->status) }}</dd>
+            <dt class="col-sm-3">Score</dt><dd class="col-sm-9">{{ $record->score ?? 'Not assessed' }}</dd>
+            <dt class="col-sm-3">Review notes</dt><dd class="col-sm-9">{{ $record->review_notes ?: 'No review notes yet.' }}</dd>
+            <dt class="col-sm-3">Created</dt><dd class="col-sm-9">{{ optional($record->created_at)->format('d M Y, h:i A') }}</dd>
+        </dl>
+    </div></div>
 </div>
 @endsection

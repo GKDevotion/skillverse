@@ -809,3 +809,13 @@ require base_path('Modules/LearningActivityCriticalReflectionDevelopmentReviews/
 require base_path('Modules/CourseLearningOutcomeAppliedPerformanceAssessments/Routes/web.php');
 require base_path('Modules/LearnerPracticeCompetencyGrowthEvidenceReviews/Routes/web.php');
 require base_path('Modules/LearningSessionKnowledgeTransferImpactAssessments/Routes/web.php');
+require base_path('Modules/LearnerKnowledgeTransferApplicationReviews/Routes/web.php');
+require base_path('Modules/CourseInstructionalFeedbackResponsivenessAssessments/Routes/web.php');
+require base_path('Modules/LearningResourceSourceEvaluationCompetencyReviews/Routes/web.php');
+require base_path('Modules/LearnerCollaborativeCaseStudyContributionAssessments/Routes/web.php');
+require base_path('Modules/CourseModuleVocationalCompetencyEvidenceReviews/Routes/web.php');
+require base_path('Modules/LearnerSelfRegulatedGoalTrackingAssessments/Routes/web.php');
+require base_path('Modules/LearningActivityReflectiveJournalQualityReviews/Routes/web.php');
+require base_path('Modules/CourseAppliedProjectOutcomeAssessments/Routes/web.php');
+require base_path('Modules/LearnerPracticeMasteryProgressionReviews/Routes/web.php');
+require base_path('Modules/LearningSessionRetentionFollowUpAssessments/Routes/web.php');
