@@ -829,3 +829,13 @@ require base_path('Modules/LearningActivityCriticalAnalysisQualityReviews/Routes
 require base_path('Modules/CoursePracticalAssignmentAchievementAssessments/Routes/web.php');
 require base_path('Modules/LearnerPracticeCompetencyDemonstrationReviews/Routes/web.php');
 require base_path('Modules/LearningSessionPostTrainingApplicationAssessments/Routes/web.php');
+require base_path('Modules/LearnerAdvancedKnowledgeTransferApplicationReviews/Routes/web.php');
+require base_path('Modules/CourseInstructorLearnerEngagementQualityAssessments/Routes/web.php');
+require base_path('Modules/LearningResourceEvidenceCredibilityVerificationReviews/Routes/web.php');
+require base_path('Modules/LearnerCollaborativeInnovationContributionAssessments/Routes/web.php');
+require base_path('Modules/CourseModuleWorkplaceScenarioReadinessReviews/Routes/web.php');
+require base_path('Modules/LearnerAdaptiveStudyStrategyEffectivenessAssessments/Routes/web.php');
+require base_path('Modules/LearningActivityEvidenceBasedReflectionReviews/Routes/web.php');
+require base_path('Modules/CourseAppliedPortfolioAchievementAssessments/Routes/web.php');
+require base_path('Modules/LearnerSkillDemonstrationEvidenceQualityReviews/Routes/web.php');
+require base_path('Modules/LearningSessionLongTermApplicationImpactAssessments/Routes/web.php');
