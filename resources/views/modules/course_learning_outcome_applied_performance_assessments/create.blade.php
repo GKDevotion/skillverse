@@ -2,21 +2,23 @@
 
 @section('content')
 <div class="container py-4">
-    <h1 class="h3 mb-3">Add Course Learning Outcome Applied Performance Assessments</h1>
-    <form method="POST" action="{{ route('course-learning-outcome-applied-performance-assessments.store') }}" class="card card-body border-0 shadow-sm">
-        @csrf
-        <div class="mb-3">
-            <label class="form-label" for="title">Title</label>
-            <input id="title" name="title" class="form-control" value="{{ old('title') }}" maxlength="180">
-        </div>
-        <div class="mb-3">
-            <label class="form-label" for="description">Description / evidence</label>
-            <textarea id="description" name="description" rows="5" class="form-control">{{ old('description') }}</textarea>
-        </div>
-        <div class="d-flex gap-2">
+    <h1 class="h3">Course Learning Outcome Applied Performance Assessments</h1><p class="text-muted">Add a new record for review.</p>
+    <div class="card"><div class="card-body">
+        <form method="POST" action="{{ route('course-learning-outcome-applied-performance-assessments.store') }}">
+            @csrf
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input id="title" name="title" value="{{ old('title') }}" class="form-control @error('title') is-invalid @enderror" maxlength="180" required>
+                @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea id="description" name="description" rows="5" class="form-control @error('description') is-invalid @enderror">{{ old('description') }}</textarea>
+                @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
+            </div>
             <button class="btn btn-primary" type="submit">Save record</button>
-            <a class="btn btn-outline-secondary" href="{{ route('course-learning-outcome-applied-performance-assessments.index') }}">Cancel</a>
-        </div>
-    </form>
+            <a href="{{ route('course-learning-outcome-applied-performance-assessments.index') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div></div>
 </div>
 @endsection
